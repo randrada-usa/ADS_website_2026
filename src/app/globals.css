@@ -2733,8 +2733,10 @@ button:disabled {
   height: 14px;
 }
 
+/* The plus turns into an x as the answer opens. */
+.faq-item.is-open .faq-toggle::before,
 .faq-item.is-open .faq-toggle::after {
-  transform: translate(-50%, -50%) rotate(90deg) scaleY(0);
+  transform: translate(-50%, -50%) rotate(45deg);
 }
 
 .faq-answer-shell {
@@ -7056,6 +7058,46 @@ a.social-icon:active {
 /* ==========================================================================
    Scroll-Driven Reveal & Slow Fade-In Animations
    ========================================================================== */
+
+/* Scroll reveals, native: driven by each element's own position in the
+   viewport (scroll-driven animations), so they run off the main thread. Browsers
+   without support use the IntersectionObserver fallback (.js-motion-ready). */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes scroll-reveal {
+      from {
+        opacity: 0;
+        translate: 0 28px;
+      }
+    }
+
+    .scroll-reveal-native [data-reveal] {
+      --reveal-step: 0;
+      animation: scroll-reveal linear backwards;
+      animation-timeline: view();
+      /* Later siblings in a row finish a little later, like the old stagger. */
+      animation-range:
+        entry calc(var(--reveal-step) * 8%)
+        entry calc(70% + var(--reveal-step) * 8%);
+    }
+
+    .scroll-reveal-native :is(.events-home-grid, .team-grid, .team-placeholder-grid, .values-cards, .departments-grid)> :nth-child(2) {
+      --reveal-step: 1;
+    }
+
+    .scroll-reveal-native :is(.events-home-grid, .team-grid, .team-placeholder-grid, .departments-grid)> :nth-child(3) {
+      --reveal-step: 2;
+    }
+
+    .scroll-reveal-native :is(.team-grid, .team-placeholder-grid, .departments-grid)> :nth-child(4) {
+      --reveal-step: 3;
+    }
+
+    .scroll-reveal-native .departments-grid> :nth-child(5) {
+      --reveal-step: 4;
+    }
+  }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .js-motion-ready [data-reveal] {

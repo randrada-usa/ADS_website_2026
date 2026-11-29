@@ -6,12 +6,22 @@ import type { FAQ } from "@/lib/types";
 const accents = ["#3c6597", "#61ad9e", "#f2ba5e", "#e2815a", "#df5b5b"];
 
 export function FaqAccordion({ faqs }: { faqs: FAQ[] }) {
-  const [openId, setOpenId] = useState<string | null>(faqs[0]?._id ?? null);
+  // Items open independently, so readers can compare answers side by side.
+  const [openIds, setOpenIds] = useState<ReadonlySet<string>>(
+    () => new Set(faqs[0] ? [faqs[0]._id] : []),
+  );
+  const toggle = (id: string) =>
+    setOpenIds((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
 
   return (
     <div className="faq-list">
       {faqs.map((faq, index) => {
-        const isOpen = openId === faq._id;
+        const isOpen = openIds.has(faq._id);
         const answerId = `faq-answer-${faq._id}`;
 
         return (
@@ -25,7 +35,7 @@ export function FaqAccordion({ faqs }: { faqs: FAQ[] }) {
                 type="button"
                 aria-expanded={isOpen}
                 aria-controls={answerId}
-                onClick={() => setOpenId(isOpen ? null : faq._id)}
+                onClick={() => toggle(faq._id)}
               >
                 <span>{faq.question}</span>
                 <span

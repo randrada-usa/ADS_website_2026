@@ -30,7 +30,14 @@ export function AmbientMotion() {
       return () => media.revert();
     }
 
-    document.documentElement.classList.add("js-motion-ready");
+    // Browsers with scroll-driven animations reveal [data-reveal] in CSS on the
+    // compositor; the observer below is only the fallback for the rest.
+    const nativeReveal = CSS.supports(
+      "(animation-timeline: view()) and (animation-range: entry)",
+    );
+    document.documentElement.classList.add(
+      nativeReveal ? "scroll-reveal-native" : "js-motion-ready",
+    );
 
     const revealSelectors = [
       "[data-reveal]",
@@ -68,6 +75,8 @@ export function AmbientMotion() {
         card.setAttribute("data-reveal", "");
       });
     });
+
+    if (nativeReveal) return () => media.revert();
 
     const resetFrames: number[] = [];
 

@@ -479,7 +479,6 @@ export function InitiativeShowcase({ activities }: { activities: Activity[] }) {
                       fill
                       sizes="(max-width: 850px) 90vw, 48vw"
                       draggable={false}
-                      priority={isTop}
                     />
                   ) : (
                     <div className="image-placeholder">
