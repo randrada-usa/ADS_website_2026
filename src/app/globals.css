@@ -193,8 +193,8 @@ button:disabled {
   overflow: clip;
   overscroll-behavior: none;
   background-image:
-    linear-gradient(#516b7d08 1px, transparent 1px),
-    linear-gradient(90deg, #516b7d08 1px, transparent 1px);
+    linear-gradient(#516b7d17 1px, transparent 1px),
+    linear-gradient(90deg, #516b7d17 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -2790,8 +2790,8 @@ button:disabled {
   border-top: 1px solid var(--line);
   background-color: #f6f8f5;
   background-image:
-    linear-gradient(#516b7d0b 1px, transparent 1px),
-    linear-gradient(90deg, #516b7d0b 1px, transparent 1px);
+    linear-gradient(#516b7d17 1px, transparent 1px),
+    linear-gradient(90deg, #516b7d17 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -4085,7 +4085,7 @@ a.footer-contact-row:hover {
 
 .department-member-orb {
   position: absolute;
-  z-index: 2;
+  z-index: 0;
   top: 0;
   right: calc(var(--department-member-orb-size) * -0.22);
   width: var(--department-member-orb-size);
@@ -4098,6 +4098,27 @@ a.footer-contact-row:hover {
   pointer-events: none;
 }
 
+/* Extra accents that peek out around the cards. */
+.department-member-orb-left {
+  top: 40%;
+  right: auto;
+  left: calc((100cqw - 100vw) / 2 - var(--department-member-orb-size) * 0.45);
+  width: calc(var(--department-member-orb-size) * 1.35);
+}
+
+.department-member-orb-small {
+  top: 4px;
+  right: calc(var(--department-member-orb-size) * 1.25);
+  width: calc(var(--department-member-orb-size) * 0.3);
+  background: linear-gradient(135deg, var(--yellow), var(--orange));
+}
+
+.department-member-orb-bottom {
+  top: auto;
+  right: calc(var(--department-member-orb-size) * -0.4);
+  bottom: calc(var(--department-member-orb-size) * -0.55);
+}
+
 .department-member-scroll > :not(.department-member-orb) {
   position: relative;
   z-index: 1;
@@ -4105,8 +4126,13 @@ a.footer-contact-row:hover {
 
 @media (max-width: 650px) {
   .department-member-orb {
-    z-index: 0;
     opacity: 0.42;
+  }
+
+  /* Clear of the centred, wrapped heading. */
+  .department-member-orb-small {
+    right: auto;
+    left: 4px;
   }
 }
 
@@ -4379,8 +4405,8 @@ a.footer-contact-row:hover {
 .website main>section.detail-body {
   --section-surface: var(--paper);
   --section-surface-image:
-    linear-gradient(#516b7d0a 1px, transparent 1px),
-    linear-gradient(90deg, #516b7d0a 1px, transparent 1px);
+    linear-gradient(#516b7d17 1px, transparent 1px),
+    linear-gradient(90deg, #516b7d17 1px, transparent 1px);
 }
 
 .card-meta .eyebrow {
@@ -5870,15 +5896,15 @@ a.social-icon:active {
 
 .website main>section:nth-of-type(odd) {
   --section-surface-image:
-    linear-gradient(#516b7d0a 1px, transparent 1px),
-    linear-gradient(90deg, #516b7d0a 1px, transparent 1px);
+    linear-gradient(#516b7d17 1px, transparent 1px),
+    linear-gradient(90deg, #516b7d17 1px, transparent 1px);
 }
 
 .website main:has(> #team-roster) {
   background-color: var(--paper);
   background-image:
-    linear-gradient(#516b7d0a 1px, transparent 1px),
-    linear-gradient(90deg, #516b7d0a 1px, transparent 1px);
+    linear-gradient(#516b7d17 1px, transparent 1px),
+    linear-gradient(90deg, #516b7d17 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -5910,15 +5936,15 @@ a.social-icon:active {
 .website main>section#initiatives {
   --section-surface: var(--paper);
   --section-surface-image:
-    linear-gradient(#516b7d0a 1px, transparent 1px),
-    linear-gradient(90deg, #516b7d0a 1px, transparent 1px);
+    linear-gradient(#516b7d17 1px, transparent 1px),
+    linear-gradient(90deg, #516b7d17 1px, transparent 1px);
 }
 
 .website main>section.partner-strip {
   --section-surface: var(--paper);
   --section-surface-image:
-    linear-gradient(#516b7d0a 1px, transparent 1px),
-    linear-gradient(90deg, #516b7d0a 1px, transparent 1px);
+    linear-gradient(#516b7d17 1px, transparent 1px),
+    linear-gradient(90deg, #516b7d17 1px, transparent 1px);
   background: transparent;
 }
 
@@ -5931,8 +5957,8 @@ a.social-icon:active {
 .website main>section#our-journey {
   background-color: var(--paper);
   background-image:
-    linear-gradient(#516b7d0a 1px, transparent 1px),
-    linear-gradient(90deg, #516b7d0a 1px, transparent 1px);
+    linear-gradient(#516b7d17 1px, transparent 1px),
+    linear-gradient(90deg, #516b7d17 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -5949,8 +5975,8 @@ a.social-icon:active {
 .website main>section:is(#events-home, #departments) {
   --section-surface: var(--paper);
   --section-surface-image:
-    linear-gradient(#516b7d0a 1px, transparent 1px),
-    linear-gradient(90deg, #516b7d0a 1px, transparent 1px);
+    linear-gradient(#516b7d17 1px, transparent 1px),
+    linear-gradient(90deg, #516b7d17 1px, transparent 1px);
 }
 
 /* Restrained gradient-circle accents inspired by the original design boards. */
