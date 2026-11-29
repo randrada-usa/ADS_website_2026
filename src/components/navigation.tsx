@@ -15,6 +15,7 @@ const links = [
 const homeSections = [
   ["About Us", "/#about-home"],
   ["Our Journey", "/#our-journey"],
+  ["Partners", "/#partners"],
   ["Initiatives", "/#initiatives-home"],
   ["Events", "/#events-home"],
   ["Team", "/#team-home"],

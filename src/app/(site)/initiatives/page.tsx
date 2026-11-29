@@ -73,7 +73,7 @@ export default async function InitiativesPage() {
           <>
             Ideas with intention.
             <br />
-            <span className="gradient-text">Action with purpose.</span>
+            <span className="heading-accent heading-accent--red">Action with purpose.</span>
           </>
         }
         description="Outreach, shared experiences, and connections beyond campus. This is what putting our curiosity to work looks like."

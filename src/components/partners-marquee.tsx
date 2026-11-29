@@ -88,6 +88,7 @@ function LogoList({ logos, hidden = false }: { logos: Partner[]; hidden?: boolea
 export function PartnersMarquee() {
   return (
     <section
+      id="partners"
       className="section partners-section"
       aria-labelledby="partners-heading"
     >

@@ -18,7 +18,7 @@ export default async function AboutPage() {
           <>
             Curious minds.
             <br />
-            <span className="gradient-text">Shared purpose.</span>
+            <span className="heading-accent">Shared purpose.</span>
           </>
         }
         description={content.settings.intro}

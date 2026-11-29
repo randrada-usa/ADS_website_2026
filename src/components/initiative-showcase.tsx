@@ -63,7 +63,7 @@ function SplitTitle({ title }: { title: string }) {
   return (
     <>
       {words.slice(0, splitAt).join(" ")}{" "}
-      <span className="gradient-text">{words.slice(splitAt).join(" ")}</span>
+      <span className="heading-accent heading-accent--teal">{words.slice(splitAt).join(" ")}</span>
     </>
   );
 }
