@@ -403,7 +403,7 @@ export default async function Home() {
           <h2>
             Curious?
             <br />
-            <span className="gradient-text">You’re in good company.</span>
+            <span className="heading-accent heading-accent--teal">You’re in good company.</span>
           </h2>
           <p>A few things you might be wondering.</p>
         </div>
