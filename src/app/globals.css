@@ -5754,6 +5754,9 @@ a.social-icon:active {
   .logo-marquee-rows {
     --marquee-edge: 20px;
     --marquee-fade: 32px;
+    /* + the 36px section gap = ~52px between the marquee and the subtext
+       above / the "Partner with us" button below. */
+    padding-block: 16px;
   }
 }
 
