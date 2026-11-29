@@ -4289,19 +4289,30 @@ a.footer-contact-row:hover {
   font-size: 16px;
 }
 
-.detail-intro {
+/* Activity detail (initiative / event) pages — APPLIED wireframe order:
+   back · cover photo · pill · title · summary · story, on plain paper. */
+.detail-page {
+  position: relative;
   padding-top: 82px;
-  padding-bottom: clamp(60px, 6vw, 90px);
+  padding-bottom: clamp(64px, 7vw, 104px);
 }
 
-.detail-intro h1 {
+.detail-page .page-intro-back {
+  margin-bottom: 32px;
+}
+
+.detail-page .card-meta {
+  margin-top: 40px;
+}
+
+.detail-page h1 {
   max-width: 840px;
   font-size: clamp(40px, 5vw, 64px);
   line-height: 1.12;
   letter-spacing: -2.7px;
 }
 
-.detail-intro>p {
+.detail-page>.detail-summary {
   font-size: 18px;
   color: var(--muted);
   max-width: 700px;
@@ -4314,64 +4325,69 @@ a.footer-contact-row:hover {
   border-radius: 10px;
   box-shadow: 4px 4px 0 var(--ink);
   overflow: hidden;
-  margin-top: 35px;
 }
 
 .detail-cover img {
   object-fit: cover;
 }
 
-.detail-body {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 80px;
-  position: relative;
-  padding-top: clamp(48px, 5vw, 72px);
-  padding-bottom: clamp(60px, 6vw, 84px);
+.detail-story {
+  max-width: 760px;
+  margin-top: clamp(48px, 5vw, 72px);
 }
 
-.website main>section.detail-body {
+.detail-story > :first-child {
+  margin-top: 0;
+}
+
+.detail-page .supporting-photos {
+  margin-top: 48px;
+  padding-bottom: 0;
+}
+
+/* Paper surfaces only — the :is() adds specificity so this beats the generic
+   alternating `section:nth-of-type()` tints that come later in the file. */
+.website main:has(> .detail-page)>section:is(.detail-page, .detail-related) {
   --section-surface: var(--paper);
   --section-surface-image:
     linear-gradient(#516b7d17 1px, transparent 1px),
     linear-gradient(90deg, #516b7d17 1px, transparent 1px);
 }
 
-.card-meta .eyebrow {
-  margin-bottom: 0;
-}
-
-.detail-body .prose > :first-child {
-  margin-top: 0;
-}
-
-.website main div.detail-body-bg {
+/* One solid edge ball per section; size, height, side and colour are seeded
+   per activity in activity-detail.tsx. At most 88px peeks in from the edge. */
+.website main div.detail-balls {
   position: absolute !important;
   z-index: 0 !important;
   inset-block: 0;
   left: 50%;
   width: 100vw;
   transform: translateX(-50%);
+  overflow: hidden;
   pointer-events: none;
-  overflow: visible;
 }
 
-.detail-body-circle-left {
+.detail-ball {
+  --ball-visible: min(88px, calc(var(--ball-size) * 0.5));
   position: absolute;
-  display: block;
-  top: 0;
-  transform: translateY(-50%);
-  left: clamp(-50px, -2vw, -10px);
-  width: clamp(160px, 14vw, 220px);
+  top: var(--ball-top);
+  width: var(--ball-size);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--yellow);
-  box-shadow:
-    0 14px 34px -4px rgba(0, 0, 0, 0.18),
-    0 4px 12px rgba(0, 0, 0, 0.08);
-  opacity: 1;
-  pointer-events: none;
-  z-index: 0;
+  background: var(--ball-color);
+  transform: translateY(-50%);
+}
+
+.detail-ball--left {
+  left: calc(var(--ball-visible) - var(--ball-size));
+}
+
+.detail-ball--right {
+  right: calc(var(--ball-visible) - var(--ball-size));
+}
+
+.card-meta .eyebrow {
+  margin-bottom: 0;
 }
 
 .prose {
@@ -4413,38 +4429,6 @@ a.footer-contact-row:hover {
   padding: 10px 22px;
   background: #edf5f0;
   margin: 20px 0;
-}
-
-.detail-facts {
-  align-self: start;
-  border: 1.5px solid var(--ink);
-  border-radius: 6px;
-  padding: 27px;
-  background: #f9f4e8;
-  box-shadow: 3px 3px 0 var(--ink);
-}
-
-.detail-facts h3 {
-  font-size: 18px;
-  margin-bottom: 25px;
-}
-
-.detail-facts dl {
-  margin: 0;
-}
-
-.detail-facts dt {
-  font-size: 14px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-top: 22px;
-}
-
-.detail-facts dd {
-  font-size: 16px;
-  line-height: 1.6;
-  margin: 6px 0 0;
 }
 
 .supporting-photos {
@@ -4739,10 +4723,6 @@ a.footer-contact-row:hover {
 
   .department-hero h1 {
     font-size: 49px;
-  }
-
-  .detail-body {
-    gap: 35px;
   }
 
   .about-story {
@@ -5349,11 +5329,11 @@ a.footer-contact-row:hover {
     font-size: 15px;
   }
 
-  .detail-intro h1 {
+  .detail-page h1 {
     font-size: 42px;
   }
 
-  .detail-intro>p {
+  .detail-page>.detail-summary {
     font-size: 15px;
   }
 
@@ -5361,13 +5341,19 @@ a.footer-contact-row:hover {
     aspect-ratio: 1.4;
   }
 
-  .detail-body {
-    grid-template-columns: 1fr;
-    gap: 25px;
+  .detail-ball {
+    --ball-visible: 36px;
+    width: calc(var(--ball-size) * 0.6);
+    left: auto;
+    right: auto;
   }
 
-  .detail-facts {
-    grid-row: 1;
+  .detail-ball--left {
+    left: calc(36px - var(--ball-size) * 0.6);
+  }
+
+  .detail-ball--right {
+    right: calc(36px - var(--ball-size) * 0.6);
   }
 
   .prose {
@@ -6123,7 +6109,7 @@ a.social-icon:active {
 .website main .team-listing::before,
 .website main #team-roster::before,
 .website main .department-section::before,
-.website main .detail-body::before,
+.website main:has(> .detail-page)>section::before,
 .website main section:has(> .about-page-bg-intro)::before,
 .website main section:has(> .about-story-bg)::before,
 .website main section:has(> .about-statements-bg)::before,
