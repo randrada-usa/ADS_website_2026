@@ -30,7 +30,6 @@ export default async function InitiativesPage() {
     <>
       <PageEntrance />
       <PageIntro
-        label="What we do, together"
         background={
           <div className="initiatives-page-bg-intro" aria-hidden="true">
             <span className="initiatives-intro-circle-top" />

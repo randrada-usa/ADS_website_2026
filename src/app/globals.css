@@ -1053,7 +1053,8 @@ button:disabled {
 }
 
 .hero-actions .button {
-  width: clamp(140px, 13vw, 200px);
+  min-width: clamp(170px, 13vw, 200px);
+  white-space: nowrap;
 }
 
 .button {
@@ -1564,10 +1565,6 @@ button:disabled {
   width: clamp(430px, 37vw, 570px);
   stroke-width: 15;
   opacity: 0.9;
-}
-
-.about-mobile-label {
-  display: none;
 }
 
 .about-image-wrap {
@@ -4032,6 +4029,7 @@ a.footer-contact-row:hover {
 
 @media (max-width: 850px) {
   .department-hero>.department-photo {
+    grid-row: 1;
     justify-self: center;
     width: min(78vw, 320px);
     margin: 12px 28px 48px 0;
@@ -4208,12 +4206,6 @@ a.footer-contact-row:hover {
     text-align: center;
   }
 
-  .department-member-scroll>.section-heading .eyebrow {
-    display: flex;
-    width: fit-content;
-    margin-inline: auto;
-  }
-
   /* Full-bleed frame so cards leave at the screen edge, not the content
      gutter; clip only sideways so the lift and tilt aren't cut off. */
   .department-member-viewport {
@@ -4311,36 +4303,6 @@ a.footer-contact-row:hover {
   .department-member-motion {
     transition: none !important;
   }
-}
-
-.responsibilities {
-  background: color-mix(in srgb, var(--department) 10%, white);
-  border-block: 1px solid color-mix(in srgb, var(--department) 40%, white);
-}
-
-.responsibilities>.container {
-  display: grid;
-  grid-template-columns: 0.65fr 1fr 1fr 1fr;
-  gap: 26px;
-  align-items: center;
-  padding-block: 22px;
-}
-
-.responsibilities>.container>span {
-  font-size: 14px;
-  letter-spacing: 1.5px;
-}
-
-.responsibilities p {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  font-size: 16px;
-}
-
-.responsibilities p>span {
-  font-size: 14px;
-  color: var(--muted);
 }
 
 .department-heads {
@@ -4764,6 +4726,11 @@ a.footer-contact-row:hover {
     gap: 12px;
   }
 
+  .hero-actions .button {
+    min-width: 142px;
+    padding-inline: 13px;
+  }
+
   .button {
     padding: 12px 15px;
     gap: 13px;
@@ -4814,10 +4781,6 @@ a.footer-contact-row:hover {
 
   .activity-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .responsibilities>.container {
-    grid-template-columns: 1fr 1fr;
   }
 
   .department-hero h1 {
@@ -4962,6 +4925,7 @@ a.footer-contact-row:hover {
   }
 
   .hero-actions .button {
+    min-width: 150px;
     font-size: 15px;
     padding: 13px 17px;
     gap: 13px;
@@ -5092,20 +5056,6 @@ a.footer-contact-row:hover {
   .about-preview {
     grid-template-columns: 1fr;
     gap: 0;
-  }
-
-  .about-mobile-label {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 20px;
-  }
-
-  .about-mobile-label .eyebrow {
-    margin-bottom: 0;
-  }
-
-  .about-copy>.eyebrow {
-    display: none;
   }
 
   .about-bg-circle-upper-left {
@@ -5435,21 +5385,6 @@ a.footer-contact-row:hover {
 
   .department-emblem img {
     width: 100%;
-  }
-
-  .responsibilities>.container {
-    grid-template-columns: 1fr;
-    gap: 0;
-    padding-block: 25px;
-  }
-
-  .responsibilities p {
-    margin: 10px 0 0;
-    font-size: 16px;
-  }
-
-  .responsibilities>.container>span {
-    margin-bottom: 10px;
   }
 
   .department-links {
@@ -5786,24 +5721,6 @@ a.social-icon:active {
   overflow: visible;
 }
 
-.partner-strip-label {
-  position: absolute;
-  z-index: 5;
-  top: 0;
-  left: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transform: translate(-50%, -50%);
-  white-space: nowrap;
-  pointer-events: none;
-}
-
-.partner-strip-label .eyebrow {
-  margin: 0;
-  pointer-events: auto;
-}
-
 .partner-wall {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -6128,13 +6045,6 @@ a.social-icon:active {
 
 .mission-vision-section .separator-circle-orange {
   width: clamp(135px, 13vw, 180px);
-}
-
-.section-boundary-label .eyebrow {
-  position: relative;
-  z-index: 3;
-  margin: 0;
-  pointer-events: auto;
 }
 
 @media (max-width: 850px) {
@@ -6582,10 +6492,6 @@ a.social-icon:active {
   .partner-strip {
     min-height: 132px;
     padding-block: 32px 16px;
-  }
-
-  .partner-strip-label {
-    width: auto;
   }
 
   .partner-wall {
@@ -7181,5 +7087,20 @@ a.social-icon:active {
 
   .js-motion-ready .departments-grid[data-reveal-direction="reverse"]>*:nth-child(5) {
     transition-delay: 0ms, 0ms, 0ms, 0ms;
+  }
+}
+
+/* Narrowest phones: share the row so the hero buttons never wrap or stack. */
+@media (max-width: 374px) {
+  .hero-actions {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .hero-actions .button {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 8px;
+    gap: 8px;
   }
 }

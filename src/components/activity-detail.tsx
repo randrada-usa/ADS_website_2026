@@ -131,10 +131,7 @@ export function ActivityDetail({
       )}
       {related.length > 0 && (
         <section className="container section">
-          <SectionHeading
-            label="Keep exploring"
-            title="Part of a bigger story."
-          />
+          <SectionHeading title="Part of a bigger story." />
           <div className="activity-grid">
             {related.map((item) => (
               <ActivityCard key={item._id} activity={item} />

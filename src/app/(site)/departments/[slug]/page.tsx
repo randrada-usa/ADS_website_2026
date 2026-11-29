@@ -8,7 +8,6 @@ import { departments } from "@/lib/demo";
 import type { DepartmentSlug } from "@/lib/types";
 import {
   EmptyState,
-  Eyebrow,
   MemberCard,
   SectionHeading,
 } from "@/components/ui";
@@ -23,6 +22,19 @@ const groupPhotos: Partial<Record<DepartmentSlug, string>> = {
   technology: "/assets/members/technology/group.webp",
   legal: "/assets/members/legal/group.webp",
   operations: "/assets/members/operations/group.webp",
+};
+// Plain-words summary of what each department does, shown after its purpose.
+const plainSummaries: Record<DepartmentSlug, string> = {
+  communications:
+    "We make creative content, post updates on social media, and capture the moments we share.",
+  technology:
+    "We build tech projects, hold workshops, and look after the society’s online spaces.",
+  finance:
+    "We plan the budget, keep money records, and work with sponsors to get what we need.",
+  legal:
+    "We take care of official documents, help everyone follow the rules, and keep things running properly.",
+  operations:
+    "We plan activities, keep everyone on the same page, and help run events on the day.",
 };
 export function generateStaticParams() {
   return departments.map(({ slug }) => ({ slug }));
@@ -58,14 +70,13 @@ export default async function DepartmentPage({ params }: Props) {
         </div>
         <div className="department-hero">
           <div>
-            <Eyebrow>Five departments. One society.</Eyebrow>
-
             <h1>
               {dept.name}
               <span>Department</span>
             </h1>
             <p>
-              {dept.purpose || "Get to know our department and its people."}
+              {dept.purpose || "Get to know our department and its people."}{" "}
+              {plainSummaries[dept.slug]}
             </p>
           </div>
           {groupPhoto ? (
@@ -101,28 +112,12 @@ export default async function DepartmentPage({ params }: Props) {
           )}
         </div>
       </section>
-      {dept.responsibilities.length > 0 && (
-        <section className="responsibilities">
-          <div className="container">
-            <span>WHAT WE BRING</span>
-            {dept.responsibilities.map((item, i) => (
-              <p key={i}>
-                <span>0{i + 1}</span>
-                {item}
-              </p>
-            ))}
-          </div>
-        </section>
-      )}
       <section className="container section">
         {members.length > 0 && (
           <DepartmentMemberScroll
             key={slug}
             heading={
-              <SectionHeading
-                label="The people who make it happen"
-                title="Meet the department."
-              />
+              <SectionHeading title="Meet the department." />
             }
           >
             {[...heads, ...roster].map((member) => (

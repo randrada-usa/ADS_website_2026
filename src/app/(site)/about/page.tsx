@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { getContent } from "@/lib/content";
 import { PageEntrance } from "@/components/page-entrance";
-import { Eyebrow, PageIntro, ButtonLink } from "@/components/ui";
+import { PageIntro, ButtonLink } from "@/components/ui";
 import { Spark } from "@/components/icons";
 import { AdyInteractive } from "@/components/ady-interactive";
 
@@ -14,7 +14,6 @@ export default async function AboutPage() {
     <>
       <PageEntrance />
       <PageIntro
-        label="Hello, we’re ADS"
         title={
           <>
             Curious minds.
@@ -52,7 +51,6 @@ export default async function AboutPage() {
             className="separator-circle-accent separator-circle-teal"
             aria-hidden="true"
           />
-          <Eyebrow>Our Story</Eyebrow>
         </div>
         <div className="story-art" aria-hidden="true">
           <span>&lt;</span>
@@ -91,7 +89,6 @@ export default async function AboutPage() {
             className="separator-circle-accent separator-circle-orange"
             aria-hidden="true"
           />
-          <Eyebrow>What Guides Us</Eyebrow>
         </div>
         <article className="purpose-statement">
           <div className="statement-tab">

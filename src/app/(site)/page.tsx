@@ -5,7 +5,6 @@ import {
   ButtonLink,
   DepartmentCard,
   EmptyState,
-  Eyebrow,
   MemberCard,
   SectionHeading,
 } from "@/components/ui";
@@ -183,9 +182,6 @@ export default async function Home() {
             <path d="M176 390c-33-65-14-108 39-137 56-31 104-10 154-51 35-29 56-64 72-105" />
           </svg>
         </div>
-        <div className="about-mobile-label">
-          <Eyebrow>About Us</Eyebrow>
-        </div>
         <div className="about-image-wrap">
           <div className="photo-frame">
             <div className="about-photo">
@@ -217,7 +213,6 @@ export default async function Home() {
           </span>
         </div>
         <div className="about-copy">
-          <Eyebrow>About Us</Eyebrow>
           <h2>
             More than an org.
             <br />
@@ -236,9 +231,7 @@ export default async function Home() {
       <InitiativeEntrance>
         {initiatives.length ? (
           <>
-            <div className="section-boundary-label">
-              <Eyebrow>Initiatives in action</Eyebrow>
-            </div>
+            <div className="section-boundary-label" />
             <InitiativeShowcase
               activities={initiatives.map((activity) => ({
                 ...activity,
@@ -260,9 +253,7 @@ export default async function Home() {
           <span className="events-circle events-circle-top-satellite" />
           <span className="events-circle events-circle-bottom-middle" />
         </div>
-        <div className="section-boundary-label">
-          <Eyebrow>Around the society</Eyebrow>
-        </div>
+        <div className="section-boundary-label" />
         <SectionHeading
           title="Where ideas come alive."
           description="Upcoming experiences and moments worth looking back on."
@@ -318,7 +309,6 @@ export default async function Home() {
             className="separator-circle-accent separator-circle-teal"
             aria-hidden="true"
           />
-          <Eyebrow>The people behind ADS</Eyebrow>
         </div>
         <div className="container">
           <SectionHeading
@@ -380,9 +370,7 @@ export default async function Home() {
           </svg>
           <span className="department-circle-top-left" />
         </div>
-        <div className="section-boundary-label">
-          <Eyebrow>How we work together</Eyebrow>
-        </div>
+        <div className="section-boundary-label" />
         <div className="container">
           <div className="center-heading">
             <h2>
@@ -410,7 +398,6 @@ export default async function Home() {
         </div>
         <div className="section-boundary-label">
           <span className="separator-circle-accent separator-circle-orange" />
-          <Eyebrow>A little more about us</Eyebrow>
         </div>
         <div className="faq-heading">
           <h2>

@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
-import { Eyebrow } from "./ui";
 
 const partners = [
   { name: "A", logo: "/assets/partners/current-a.png", width: 480, height: 192 },
@@ -174,9 +173,6 @@ export function ValuesMarquee() {
       className="values-strip partner-strip"
       aria-label="Previous partners"
     >
-      <div className="partner-strip-label section-boundary-label">
-        <Eyebrow>Previous Partners</Eyebrow>
-      </div>
       <div className="partner-wall">
         {partnerSlots.map((slot, slotIndex) => (
           <span

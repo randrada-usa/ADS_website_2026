@@ -33,7 +33,6 @@ export default async function TeamPage() {
     <>
       <PageEntrance />
       <PageIntro
-        label="The people behind ADS"
         title={
           <>
             Different minds.
@@ -90,7 +89,6 @@ export default async function TeamPage() {
         </div>
         <div className="container">
           <SectionHeading
-            label="More minds, more possibilities"
             title="Meet the departments."
             description="Get to know the people who help bring every part of ADS to life."
           />

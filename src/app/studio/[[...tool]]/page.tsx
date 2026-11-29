@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Studio } from "@/components/studio";
-import { Eyebrow } from "@/components/ui";
 import { Arrow } from "@/components/icons";
 import { cmsConfigured } from "@/lib/content";
 export const metadata: Metadata = {
@@ -12,7 +11,6 @@ export default function StudioPage() {
   if (!cmsConfigured)
     return (
       <main className="studio-setup">
-        <Eyebrow>ADS · Content Studio</Eyebrow>
         <h1>Your editing space is ready to connect.</h1>
         <p>
           The website is currently showing labeled demo content. To enable real

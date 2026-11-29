@@ -5,7 +5,6 @@ import { gsap } from "gsap";
 
 const targetsSelector = [
   ".page-intro-back",
-  ".page-intro > .eyebrow",
   ".page-intro > h1",
   ".page-intro > p",
   ".page-intro > .page-intro-addy",
@@ -21,7 +20,6 @@ const targetsSelector = [
   ".department-hero > div:first-child > *",
   ".department-emblem",
   ".department-photo",
-  ".responsibilities > .container > *",
   ".department-links > *",
 ].join(", ");
 
@@ -172,7 +170,7 @@ export function PageEntrance() {
                             : spark
                               ? 0.3
                               : element.parentElement?.matches(
-                                    ".page-intro, .department-intro, .department-hero > div:first-child, .department-links, .responsibilities > .container",
+                                    ".page-intro, .department-intro, .department-hero > div:first-child, .department-links",
                                   )
                                 ? Math.min(index, 4) * 0.1
                                 : 0,
