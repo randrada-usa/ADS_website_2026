@@ -7202,3 +7202,27 @@ a.social-icon:active {
     gap: 8px;
   }
 }
+
+/* Desktop: undo the hero copy 0.8 scale for the buttons so they match the
+   section buttons in size. */
+@media (min-width: 851px) {
+  .hero-actions {
+    scale: 1.25;
+    transform-origin: left center;
+    translate: 0 6px;
+  }
+
+  .hero-actions .button {
+    min-width: 183px;
+    padding: 12px 18px;
+    gap: 18px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .hero-actions .button {
+    min-width: 193px;
+    padding: 12px 22px;
+    gap: 20px;
+  }
+}
