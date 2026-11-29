@@ -160,6 +160,9 @@ export function DepartmentMemberScroll({
       style={{ "--member-active": active } as CSSProperties}
     >
       <span className="department-member-orb" aria-hidden="true" />
+      <span className="department-member-orb department-member-orb-left" aria-hidden="true" />
+      <span className="department-member-orb department-member-orb-small" aria-hidden="true" />
+      <span className="department-member-orb department-member-orb-bottom" aria-hidden="true" />
       {heading}
       <div
         ref={viewport}

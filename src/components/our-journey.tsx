@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Eyebrow } from "./ui";
 
 interface JourneyMilestone {
   id: string;
@@ -92,9 +91,7 @@ export function OurJourney() {
         <span className="journey-circle journey-circle-warm" />
         <span className="journey-circle journey-circle-violet" />
       </div>
-      <div className="section-boundary-label">
-        <Eyebrow>Milestones &amp; History</Eyebrow>
-      </div>
+      <div className="section-boundary-label" />
       <div className="container">
         <div className="journey-header">
           <h2 className="journey-title">

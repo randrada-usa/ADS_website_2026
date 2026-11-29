@@ -48,7 +48,6 @@ export function ButtonLink({
   );
 }
 export function SectionHeading({
-  label,
   title,
   description,
   href,
@@ -56,7 +55,6 @@ export function SectionHeading({
   linkAsButton = false,
   linkTone = "blue",
 }: {
-  label?: string;
   title: ReactNode;
   description?: string;
   href?: string;
@@ -67,7 +65,6 @@ export function SectionHeading({
   return (
     <div className="section-heading">
       <div>
-        {label && <Eyebrow>{label}</Eyebrow>}
         <h2>{title}</h2>
         {description && <p>{description}</p>}
       </div>
@@ -210,7 +207,6 @@ export function MemberCard({
   );
 }
 export function PageIntro({
-  label,
   afterLabel,
   title,
   description,
@@ -220,7 +216,6 @@ export function PageIntro({
   backLabel = "Back",
   background,
 }: {
-  label: string;
   afterLabel?: ReactNode;
   title: ReactNode;
   description?: string;
@@ -238,7 +233,6 @@ export function PageIntro({
           <BackButton fallbackHref={backHref}>{backLabel}</BackButton>
         </div>
       )}
-      <Eyebrow>{label}</Eyebrow>
       {afterLabel}
       <h1>{title}</h1>
       {description && <p>{description}</p>}
