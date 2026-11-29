@@ -5810,6 +5810,9 @@ a.social-icon:active {
 }
 
 .logo-marquee-rows {
+  --logo-slot: clamp(170px, 21vw, 320px);
+  --logo-row-h: 100px;
+  --logo-scale: 1;
   display: grid;
   gap: clamp(20px, 3vw, 36px);
   width: 100%;
@@ -5824,47 +5827,44 @@ a.social-icon:active {
 .logo-marquee-track {
   display: flex;
   width: max-content;
-  animation: logo-marquee-left 45s linear infinite;
+  animation: logo-marquee-left 55s linear infinite;
 }
 
 .logo-marquee--right .logo-marquee-track {
   animation-name: logo-marquee-right;
-  animation-duration: 40s;
+  animation-duration: 60s;
 }
 
 .logo-marquee:hover .logo-marquee-track {
   animation-play-state: paused;
 }
 
-/* Trailing padding equals the gap so both copies are the same width and the
-   -50% loop is seamless. */
+/* Slots carry the spacing (no gap/padding), so both copies are the same width
+   and the -50% loop is seamless. */
 .logo-marquee-group {
-  --logo-gap: clamp(40px, 6vw, 96px);
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  gap: var(--logo-gap);
   margin: 0;
-  padding: 0 var(--logo-gap) 0 0;
+  padding: 0;
   list-style: none;
 }
 
-/* Logo files are trimmed to their visible artwork, so a shared height gives
-   every mark the same optical height; width follows each logo's ratio. */
+/* Each logo sits in a fixed-width slot (4–5 visible per row on desktop).
+   --lw/--lh come from the component's equal-area sizing of the trimmed art. */
 .logo-marquee-item {
-  --logo-h: 56px;
-  --logo-max-w: 300px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex: none;
-  height: var(--logo-h);
+  width: var(--logo-slot);
+  height: var(--logo-row-h);
 }
 
 .logo-marquee-item img {
-  width: auto;
-  height: var(--logo-h);
-  max-width: var(--logo-max-w);
+  width: calc(var(--lw) * var(--logo-scale));
+  height: calc(var(--lh) * var(--logo-scale));
+  max-width: none;
   object-fit: contain;
 }
 
@@ -6627,13 +6627,9 @@ a.social-icon:active {
     padding-block: 8px;
   }
 
-  .logo-marquee-group {
-    --logo-gap: 32px;
-  }
-
-  .logo-marquee-item {
-    --logo-h: 40px;
-    --logo-max-w: 220px;
+  .logo-marquee-rows {
+    --logo-row-h: 64px;
+    --logo-scale: 0.62;
   }
 
   .logo-marquee {

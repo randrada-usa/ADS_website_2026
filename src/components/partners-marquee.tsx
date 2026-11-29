@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { Arrow } from "./icons";
 
 type Partner = { name: string; logo: string; width: number; height: number };
@@ -37,17 +38,46 @@ const rows = [
   { direction: "left", logos: partners.slice(half) },
 ] as const;
 
+/* Size every logo to the same visual area (not the same height) so wide
+   wordmarks and square badges read as equally weighted, then clamp so tall or
+   very wide marks stay inside their slot. */
+const LOGO_AREA = 100 * 100;
+const LOGO_MAX_H = 96;
+const LOGO_MAX_W = 230;
+
+function logoBox({ width, height }: Partner) {
+  const ratio = width / height;
+  let w = Math.sqrt(LOGO_AREA * ratio);
+  let h = Math.sqrt(LOGO_AREA / ratio);
+  if (h > LOGO_MAX_H) {
+    h = LOGO_MAX_H;
+    w = h * ratio;
+  }
+  if (w > LOGO_MAX_W) {
+    w = LOGO_MAX_W;
+    h = w / ratio;
+  }
+  return {
+    "--lw": `${Math.round(w)}px`,
+    "--lh": `${Math.round(h)}px`,
+  } as CSSProperties;
+}
+
 function LogoList({ logos, hidden = false }: { logos: Partner[]; hidden?: boolean }) {
   return (
     <ul className="logo-marquee-group" aria-hidden={hidden || undefined}>
       {logos.map((partner) => (
-        <li className="logo-marquee-item" key={partner.name}>
+        <li
+          className="logo-marquee-item"
+          key={partner.name}
+          style={logoBox(partner)}
+        >
           <Image
             src={partner.logo}
             alt={hidden ? "" : partner.name}
             width={partner.width}
             height={partner.height}
-            sizes="260px"
+            sizes="240px"
           />
         </li>
       ))}
