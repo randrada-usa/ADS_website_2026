@@ -65,7 +65,7 @@ export const departments: Department[] = [
 
 const executiveOfficers: { name: string; position: string; portrait?: string }[] = [
   { name: "Glaiza Mae Salvaloza", position: "Chief Executive Officer", portrait: "/assets/members/executives/salvaloza.webp" },
-  { name: "Rizza Mia Abogadil", position: "Co-Chief Executive Officer" },
+  { name: "Rizza Mia Abogadil", position: "Co-Chief Executive Officer", portrait: "/assets/members/executives/abogadil.webp" },
   { name: "Val Ryan Flores", position: "Executive Secretary", portrait: "/assets/members/executives/flores.webp" },
   { name: "KC Labergue", position: "Assistant Executive Secretary", portrait: "/assets/members/executives/labergue.webp" },
   { name: "Juana Suzy A. Lobaton", position: "Adviser", portrait: "/assets/members/executives/lobaton.webp" },
@@ -78,6 +78,7 @@ const departmentHeads: Record<
   communications: {
     name: "Gabriel Ferrera",
     position: "Chief Communications Officer",
+    portrait: "/assets/members/executives/ferrera.webp",
   },
   technology: {
     name: "Justine Smith Rendaje",
