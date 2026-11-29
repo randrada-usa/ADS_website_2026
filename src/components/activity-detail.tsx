@@ -25,14 +25,13 @@ function seededRandom(seed: string) {
 }
 
 const BALL_COLORS = ["--blue", "--teal", "--yellow", "--orange", "--red"];
-// Solid headline accents in the style-guide rotation (Blue, Red, Deep Teal,
-// Orange, Gold); stepping through it never repeats on consecutive headings.
+// Solid headline accents in the ADS brand rotation (Blue, Red, Deep Teal,
+// Orange); stepping through it never repeats on consecutive headings.
 const ACCENTS = [
   "heading-accent",
   "heading-accent heading-accent--red",
   "heading-accent heading-accent--teal",
   "heading-accent heading-accent--orange",
-  "heading-accent heading-accent--gold",
 ];
 
 type Ball = { side: "left" | "right"; style: CSSProperties };
