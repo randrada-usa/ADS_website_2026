@@ -184,10 +184,6 @@ export default async function Home() {
                 </div>
               )}
             </div>
-            <div className="photo-caption">
-              <span>Good ideas start with good people.</span>
-              <Spark />
-            </div>
           </div>
           <span className="photo-sticker" data-float>
             made of
