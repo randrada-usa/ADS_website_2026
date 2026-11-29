@@ -227,6 +227,7 @@ export default async function Home() {
         </div>
       </section>
       <OurJourney />
+      <PartnersMarquee />
       <InitiativeEntrance>
         {initiatives.length ? (
           <>
@@ -389,7 +390,6 @@ export default async function Home() {
           </div>
         </div>
       </section>
-      <PartnersMarquee />
       <section id="faq" className="section container faq-section">
         <div className="faq-background-circles" aria-hidden="true">
           <span className="faq-circle faq-circle-left" />

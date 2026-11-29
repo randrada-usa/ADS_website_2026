@@ -5770,10 +5770,14 @@ a.social-icon:active {
   color: var(--muted);
 }
 
+/* --marquee-edge mirrors the .container side margin so the dissolve happens
+   exactly inside the page margins and logos are fully opaque over the
+   content column. */
 .logo-marquee-rows {
   --logo-slot: clamp(170px, 21vw, 320px);
   --logo-row-h: 100px;
   --logo-scale: 1;
+  --marquee-edge: max(var(--content-gutter), calc((100% - var(--content-max-width)) / 2));
   display: grid;
   gap: clamp(20px, 3vw, 36px);
   width: 100%;
@@ -5781,8 +5785,8 @@ a.social-icon:active {
 
 .logo-marquee {
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--marquee-edge), #000 calc(100% - var(--marquee-edge)), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--marquee-edge), #000 calc(100% - var(--marquee-edge)), transparent 100%);
 }
 
 .logo-marquee-track {
@@ -5827,6 +5831,19 @@ a.social-icon:active {
   height: calc(var(--lh) * var(--logo-scale));
   max-width: none;
   object-fit: contain;
+}
+
+/* Match the .container side margins at its breakpoints. */
+@media (max-width: 1100px) {
+  .logo-marquee-rows {
+    --marquee-edge: 32px;
+  }
+}
+
+@media (max-width: 650px) {
+  .logo-marquee-rows {
+    --marquee-edge: 20px;
+  }
 }
 
 @keyframes logo-marquee-left {
@@ -6584,11 +6601,6 @@ a.social-icon:active {
   .logo-marquee-rows {
     --logo-row-h: 64px;
     --logo-scale: 0.62;
-  }
-
-  .logo-marquee {
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
   }
 
   .values-item {
