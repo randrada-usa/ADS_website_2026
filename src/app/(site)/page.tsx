@@ -169,7 +169,6 @@ export default async function Home() {
           </span>
         </div>
       </HeroMotion>
-      <PartnersMarquee />
       <section id="about-home" className="section container about-preview">
         <div className="about-background-design" aria-hidden="true">
           <span className="about-bg-circle about-bg-circle-upper-left" />
@@ -402,6 +401,7 @@ export default async function Home() {
           </div>
         </div>
       </section>
+      <PartnersMarquee />
       <section id="faq" className="section container faq-section">
         <div className="faq-background-circles" aria-hidden="true">
           <span className="faq-circle faq-circle-left" />

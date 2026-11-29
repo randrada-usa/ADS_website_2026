@@ -5849,21 +5849,22 @@ a.social-icon:active {
   list-style: none;
 }
 
+/* Logo files are trimmed to their visible artwork, so a shared height gives
+   every mark the same optical height; width follows each logo's ratio. */
 .logo-marquee-item {
-  --logo-w: 160px;
-  --logo-h: 76px;
+  --logo-h: 56px;
+  --logo-max-w: 300px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex: none;
-  width: var(--logo-w);
   height: var(--logo-h);
 }
 
 .logo-marquee-item img {
-  width: var(--logo-w);
+  width: auto;
   height: var(--logo-h);
-  max-width: none;
+  max-width: var(--logo-max-w);
   object-fit: contain;
 }
 
@@ -6107,6 +6108,14 @@ a.social-icon:active {
 
 .website main section.page-intro > .intro-spark {
   position: absolute;
+}
+
+/* Home: every section boundary gets the dark rule, even without a label
+   (labelled sections already draw it through the label's ::before line). */
+.website main:has(> #home)>section+section:not(:has(> .section-boundary-label)) {
+  border-top: 2px solid var(--ink);
+  /* Outset bleeds the rule edge to edge even on max-width .container sections. */
+  border-image: linear-gradient(var(--ink), var(--ink)) 1 / 2px 0 0 / 0 100vw;
 }
 
 .website main section:has(> .section-boundary-label) {
@@ -6623,8 +6632,8 @@ a.social-icon:active {
   }
 
   .logo-marquee-item {
-    --logo-w: 112px;
-    --logo-h: 56px;
+    --logo-h: 40px;
+    --logo-max-w: 220px;
   }
 
   .logo-marquee {

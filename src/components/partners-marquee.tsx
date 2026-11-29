@@ -1,34 +1,34 @@
 import Image from "next/image";
 import { Arrow } from "./icons";
 
-type Partner = { name: string; logo: string };
+type Partner = { name: string; logo: string; width: number; height: number };
 
 const partners: Partner[] = [
-  { name: "A", logo: "/assets/partners/current-a.png" },
-  { name: "Akubo", logo: "/assets/partners/current-akubo.png" },
-  { name: "CDG", logo: "/assets/partners/current-cdg.svg" },
-  { name: "DEVCON Iloilo", logo: "/assets/partners/current-devcon-iloilo.png" },
-  { name: "ESET", logo: "/assets/partners/current-eset.png" },
-  { name: "Gather", logo: "/assets/partners/current-gather.svg" },
-  { name: "Htech", logo: "/assets/partners/current-htech.png" },
-  { name: "ICS", logo: "/assets/partners/current-ics-v2.png" },
-  { name: "GDSC National University Manila", logo: "/assets/partners/current-gdsc-national-university-manila.png" },
-  { name: "GDSC PUP Sto. Tomas Branch", logo: "/assets/partners/current-gdsc-pup-sto-tomas-branch.png" },
-  { name: "GDSC University of Negros Occidental-Recoletos", logo: "/assets/partners/current-gdsc-university-of-negros-occidental-recolectos.png" },
-  { name: "GDSC UP Manila", logo: "/assets/partners/current-gdsc-up-manila.png" },
-  { name: "ICpEP", logo: "/assets/partners/current-icpep.png" },
-  { name: "ITB", logo: "/assets/partners/current-itb.svg" },
-  { name: "LZ Cybersecurity", logo: "/assets/partners/current-lz-cybersecurity.png" },
-  { name: "NVIDIA AI Academy Philippines", logo: "/assets/partners/current-nvidia-ai-academy-ph.png" },
-  { name: "PH Startup Online", logo: "/assets/partners/current-ph-start-up-online-v2.svg" },
-  { name: "Taiger Pilipinas", logo: "/assets/partners/current-taiger-pilipinas-v2.png" },
-  { name: "Tech for All", logo: "/assets/partners/current-tech-for-all.png" },
-  { name: "Tech 4 Tomorrow", logo: "/assets/partners/current-tech4tomorrow.png" },
-  { name: "University of San Agustin", logo: "/assets/partners/current-ua.png" },
-  { name: "UAPSA USA", logo: "/assets/partners/current-uapsa-usa.png" },
-  { name: "USA ACES", logo: "/assets/partners/current-usa-aces.png" },
-  { name: "USA Publications", logo: "/assets/partners/current-usa-pub.png" },
-  { name: "Zuitt", logo: "/assets/partners/current-zuitt.svg" },
+  { name: "A", logo: "/assets/partners/current-a.png", width: 112, height: 107 },
+  { name: "Akubo", logo: "/assets/partners/current-akubo.png", width: 403, height: 77 },
+  { name: "CDG", logo: "/assets/partners/current-cdg.svg", width: 182, height: 102 },
+  { name: "DEVCON Iloilo", logo: "/assets/partners/current-devcon-iloilo.png", width: 132, height: 118 },
+  { name: "ESET", logo: "/assets/partners/current-eset.png", width: 181, height: 117 },
+  { name: "Gather", logo: "/assets/partners/current-gather.svg", width: 340, height: 118 },
+  { name: "Htech", logo: "/assets/partners/current-htech.png", width: 116, height: 111 },
+  { name: "ICS", logo: "/assets/partners/current-ics-v2.png", width: 172, height: 115 },
+  { name: "GDSC National University Manila", logo: "/assets/partners/current-gdsc-national-university-manila.png", width: 362, height: 134 },
+  { name: "GDSC PUP Sto. Tomas Branch", logo: "/assets/partners/current-gdsc-pup-sto-tomas-branch.png", width: 352, height: 120 },
+  { name: "GDSC University of Negros Occidental-Recoletos", logo: "/assets/partners/current-gdsc-university-of-negros-occidental-recolectos.png", width: 478, height: 108 },
+  { name: "GDSC UP Manila", logo: "/assets/partners/current-gdsc-up-manila.png", width: 312, height: 107 },
+  { name: "ICpEP", logo: "/assets/partners/current-icpep.png", width: 124, height: 124 },
+  { name: "ITB", logo: "/assets/partners/current-itb.svg", width: 117, height: 60 },
+  { name: "LZ Cybersecurity", logo: "/assets/partners/current-lz-cybersecurity.png", width: 143, height: 134 },
+  { name: "NVIDIA AI Academy Philippines", logo: "/assets/partners/current-nvidia-ai-academy-ph.png", width: 236, height: 134 },
+  { name: "PH Startup Online", logo: "/assets/partners/current-ph-start-up-online-v2.svg", width: 368, height: 88 },
+  { name: "Taiger Pilipinas", logo: "/assets/partners/current-taiger-pilipinas-v2.png", width: 83, height: 117 },
+  { name: "Tech for All", logo: "/assets/partners/current-tech-for-all.png", width: 134, height: 134 },
+  { name: "Tech 4 Tomorrow", logo: "/assets/partners/current-tech4tomorrow.png", width: 281, height: 134 },
+  { name: "University of San Agustin", logo: "/assets/partners/current-ua.png", width: 191, height: 106 },
+  { name: "UAPSA USA", logo: "/assets/partners/current-uapsa-usa.png", width: 116, height: 106 },
+  { name: "USA ACES", logo: "/assets/partners/current-usa-aces.png", width: 125, height: 125 },
+  { name: "USA Publications", logo: "/assets/partners/current-usa-pub.png", width: 134, height: 134 },
+  { name: "Zuitt", logo: "/assets/partners/current-zuitt.svg", width: 103, height: 118 },
 ];
 
 const half = Math.ceil(partners.length / 2);
@@ -45,9 +45,9 @@ function LogoList({ logos, hidden = false }: { logos: Partner[]; hidden?: boolea
           <Image
             src={partner.logo}
             alt={hidden ? "" : partner.name}
-            width={480}
-            height={192}
-            sizes="160px"
+            width={partner.width}
+            height={partner.height}
+            sizes="260px"
           />
         </li>
       ))}
