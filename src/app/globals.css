@@ -17,6 +17,7 @@
   --yellow: #f2ba5e;
   --orange: #e2815a;
   --red: #df5b5b;
+  --brown: #896020;
   --line: #dadfdc;
   --content-max-width: 1320px;
   --content-gutter: 96px;
@@ -5738,25 +5739,114 @@ a.social-icon:active {
   background: #eef2ed;
 }
 
-.partner-strip {
-  position: relative;
-  min-height: 160px;
-  padding-block: 38px 24px;
-  border-block: 2px solid var(--ink);
-  background: transparent;
-  overflow: visible;
+/* Partners: two-row logo cloud marquee with dissolving edges. */
+.partners-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(36px, 5vw, 56px);
+  text-align: center;
 }
 
-.partner-wall {
+.partners-heading {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  align-items: center;
-  gap: clamp(12px, 2vw, 36px);
-  flex: 1;
+  justify-items: center;
+  gap: 18px;
+  padding-inline: 20px;
+}
+
+.partners-heading h2 {
+  margin: 0;
+  color: var(--ink);
+}
+
+.partners-accent {
+  color: var(--brown);
+}
+
+.partners-heading p {
+  max-width: 36rem;
+  margin: 0;
+  color: var(--muted);
+}
+
+.logo-marquee-rows {
+  --logo-slot: clamp(170px, 21vw, 320px);
+  --logo-row-h: 100px;
+  --logo-scale: 1;
+  display: grid;
+  gap: clamp(20px, 3vw, 36px);
   width: 100%;
-  min-width: 0;
-  padding-inline: clamp(22px, 5vw, 82px);
-  background: transparent;
+}
+
+.logo-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+}
+
+.logo-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: logo-marquee-left 55s linear infinite;
+}
+
+.logo-marquee--right .logo-marquee-track {
+  animation-name: logo-marquee-right;
+  animation-duration: 60s;
+}
+
+.logo-marquee:hover .logo-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Slots carry the spacing (no gap/padding), so both copies are the same width
+   and the -50% loop is seamless. */
+.logo-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each logo sits in a fixed-width slot (4–5 visible per row on desktop).
+   --lw/--lh come from the component's equal-area sizing of the trimmed art. */
+.logo-marquee-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--logo-slot);
+  height: var(--logo-row-h);
+}
+
+.logo-marquee-item img {
+  width: calc(var(--lw) * var(--logo-scale));
+  height: calc(var(--lh) * var(--logo-scale));
+  max-width: none;
+  object-fit: contain;
+}
+
+@keyframes logo-marquee-left {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes logo-marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
 }
 
 .values-window {
@@ -5770,14 +5860,6 @@ a.social-icon:active {
   display: flex;
   width: max-content;
   animation: values-slide 72s linear infinite;
-}
-
-.partner-logo-slot {
-  position: relative;
-  display: grid;
-  place-items: center;
-  height: 78px;
-  overflow: hidden;
 }
 
 .values-group {
@@ -5811,29 +5893,6 @@ a.social-icon:active {
 
 .values-item:nth-child(3n)>svg {
   color: var(--blue);
-}
-
-.partner-logo {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  align-items: center;
-  justify-content: center;
-  padding: 5px;
-  will-change: transform, opacity;
-}
-
-.partner-logo img {
-  position: absolute;
-  inset: 5px;
-  display: block;
-  width: calc(100% - 10px);
-  height: calc(100% - 10px);
-  max-width: none;
-  max-height: none;
-  object-fit: contain;
-  object-position: center;
 }
 
 .values-window:hover .values-track {
@@ -5940,12 +5999,11 @@ a.social-icon:active {
     linear-gradient(90deg, #516b7d17 1px, transparent 1px);
 }
 
-.website main>section.partner-strip {
+.website main>section.partners-section {
   --section-surface: var(--paper);
   --section-surface-image:
     linear-gradient(#516b7d17 1px, transparent 1px),
     linear-gradient(90deg, #516b7d17 1px, transparent 1px);
-  background: transparent;
 }
 
 /* Keep the homepage surface rhythm stable when sections are reordered. */
@@ -6011,6 +6069,14 @@ a.social-icon:active {
 
 .website main section.page-intro > .intro-spark {
   position: absolute;
+}
+
+/* Home: every section boundary gets the dark rule, even without a label
+   (labelled sections already draw it through the label's ::before line). */
+.website main:has(> #home)>section+section:not(:has(> .section-boundary-label)) {
+  border-top: 2px solid var(--ink);
+  /* Outset bleeds the rule edge to edge even on max-width .container sections. */
+  border-image: linear-gradient(var(--ink), var(--ink)) 1 / 2px 0 0 / 0 100vw;
 }
 
 .website main section:has(> .section-boundary-label) {
@@ -6515,15 +6581,14 @@ a.social-icon:active {
     padding-block: 8px;
   }
 
-  .partner-strip {
-    min-height: 132px;
-    padding-block: 32px 16px;
+  .logo-marquee-rows {
+    --logo-row-h: 64px;
+    --logo-scale: 0.62;
   }
 
-  .partner-wall {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-    padding-inline: 18px;
+  .logo-marquee {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
   }
 
   .values-item {
@@ -6531,14 +6596,6 @@ a.social-icon:active {
     gap: 28px;
     padding-inline: 10px;
     font-size: 14px;
-  }
-
-  .partner-logo-slot {
-    height: 68px;
-  }
-
-  .partner-logo-slot:nth-child(n + 4) {
-    display: none;
   }
 
   .mission-vision-section {
@@ -6584,12 +6641,27 @@ a.social-icon:active {
     display: none;
   }
 
-  .partner-strip {
-    padding-block: 26px 12px;
+  .logo-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
-  .partner-wall {
-    overflow: hidden;
+  .logo-marquee-track {
+    width: 100%;
+    animation: none;
+  }
+
+  .logo-marquee-group {
+    flex-wrap: wrap;
+    flex-shrink: 1;
+    justify-content: center;
+    gap: 24px 40px;
+    width: 100%;
+    padding: 0 20px;
+  }
+
+  .logo-marquee-group[aria-hidden="true"] {
+    display: none;
   }
 }
 
