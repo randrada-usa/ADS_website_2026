@@ -10,7 +10,7 @@ import {
   SectionHeading,
 } from "@/components/ui";
 import { Arrow, Spark } from "@/components/icons";
-import { ValuesMarquee } from "@/components/values-marquee";
+import { PartnersMarquee } from "@/components/partners-marquee";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { InitiativeShowcase } from "@/components/initiative-showcase";
 import { OurJourney } from "@/components/our-journey";
@@ -169,7 +169,7 @@ export default async function Home() {
           </span>
         </div>
       </HeroMotion>
-      <ValuesMarquee />
+      <PartnersMarquee />
       <section id="about-home" className="section container about-preview">
         <div className="about-background-design" aria-hidden="true">
           <span className="about-bg-circle about-bg-circle-upper-left" />

@@ -17,6 +17,7 @@
   --yellow: #f2ba5e;
   --orange: #e2815a;
   --red: #df5b5b;
+  --brown: #896020;
   --line: #dadfdc;
   --content-max-width: 1320px;
   --content-gutter: 96px;
@@ -5777,43 +5778,113 @@ a.social-icon:active {
   background: #eef2ed;
 }
 
-.partner-strip {
-  position: relative;
-  min-height: 160px;
-  padding-block: 38px 24px;
-  border-block: 2px solid var(--ink);
-  background: transparent;
-  overflow: visible;
+/* Partners: two-row logo cloud marquee with dissolving edges. */
+.partners-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(36px, 5vw, 56px);
+  text-align: center;
 }
 
-.partner-strip-label {
-  position: absolute;
-  z-index: 5;
-  top: 0;
-  left: 50%;
+.partners-heading {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding-inline: 20px;
+}
+
+.partners-heading h2 {
+  margin: 0;
+  color: var(--ink);
+}
+
+.partners-accent {
+  color: var(--brown);
+}
+
+.partners-heading p {
+  max-width: 36rem;
+  margin: 0;
+  color: var(--muted);
+}
+
+.logo-marquee-rows {
+  display: grid;
+  gap: clamp(20px, 3vw, 36px);
+  width: 100%;
+}
+
+.logo-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+}
+
+.logo-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: logo-marquee-left 45s linear infinite;
+}
+
+.logo-marquee--right .logo-marquee-track {
+  animation-name: logo-marquee-right;
+  animation-duration: 40s;
+}
+
+.logo-marquee:hover .logo-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Trailing padding equals the gap so both copies are the same width and the
+   -50% loop is seamless. */
+.logo-marquee-group {
+  --logo-gap: clamp(40px, 6vw, 96px);
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--logo-gap);
+  margin: 0;
+  padding: 0 var(--logo-gap) 0 0;
+  list-style: none;
+}
+
+.logo-marquee-item {
+  --logo-w: 160px;
+  --logo-h: 76px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transform: translate(-50%, -50%);
-  white-space: nowrap;
-  pointer-events: none;
+  flex: none;
+  width: var(--logo-w);
+  height: var(--logo-h);
 }
 
-.partner-strip-label .eyebrow {
-  margin: 0;
-  pointer-events: auto;
+.logo-marquee-item img {
+  width: var(--logo-w);
+  height: var(--logo-h);
+  max-width: none;
+  object-fit: contain;
 }
 
-.partner-wall {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  align-items: center;
-  gap: clamp(12px, 2vw, 36px);
-  flex: 1;
-  width: 100%;
-  min-width: 0;
-  padding-inline: clamp(22px, 5vw, 82px);
-  background: transparent;
+@keyframes logo-marquee-left {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes logo-marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
 }
 
 .values-window {
@@ -5827,14 +5898,6 @@ a.social-icon:active {
   display: flex;
   width: max-content;
   animation: values-slide 72s linear infinite;
-}
-
-.partner-logo-slot {
-  position: relative;
-  display: grid;
-  place-items: center;
-  height: 78px;
-  overflow: hidden;
 }
 
 .values-group {
@@ -5868,29 +5931,6 @@ a.social-icon:active {
 
 .values-item:nth-child(3n)>svg {
   color: var(--blue);
-}
-
-.partner-logo {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  align-items: center;
-  justify-content: center;
-  padding: 5px;
-  will-change: transform, opacity;
-}
-
-.partner-logo img {
-  position: absolute;
-  inset: 5px;
-  display: block;
-  width: calc(100% - 10px);
-  height: calc(100% - 10px);
-  max-width: none;
-  max-height: none;
-  object-fit: contain;
-  object-position: center;
 }
 
 .values-window:hover .values-track {
@@ -5997,12 +6037,11 @@ a.social-icon:active {
     linear-gradient(90deg, #516b7d0a 1px, transparent 1px);
 }
 
-.website main>section.partner-strip {
+.website main>section.partners-section {
   --section-surface: var(--paper);
   --section-surface-image:
     linear-gradient(#516b7d0a 1px, transparent 1px),
     linear-gradient(90deg, #516b7d0a 1px, transparent 1px);
-  background: transparent;
 }
 
 /* Keep the homepage surface rhythm stable when sections are reordered. */
@@ -6579,19 +6618,18 @@ a.social-icon:active {
     padding-block: 8px;
   }
 
-  .partner-strip {
-    min-height: 132px;
-    padding-block: 32px 16px;
+  .logo-marquee-group {
+    --logo-gap: 32px;
   }
 
-  .partner-strip-label {
-    width: auto;
+  .logo-marquee-item {
+    --logo-w: 112px;
+    --logo-h: 56px;
   }
 
-  .partner-wall {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-    padding-inline: 18px;
+  .logo-marquee {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
   }
 
   .values-item {
@@ -6599,14 +6637,6 @@ a.social-icon:active {
     gap: 28px;
     padding-inline: 10px;
     font-size: 14px;
-  }
-
-  .partner-logo-slot {
-    height: 68px;
-  }
-
-  .partner-logo-slot:nth-child(n + 4) {
-    display: none;
   }
 
   .mission-vision-section {
@@ -6652,12 +6682,27 @@ a.social-icon:active {
     display: none;
   }
 
-  .partner-strip {
-    padding-block: 26px 12px;
+  .logo-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
-  .partner-wall {
-    overflow: hidden;
+  .logo-marquee-track {
+    width: 100%;
+    animation: none;
+  }
+
+  .logo-marquee-group {
+    flex-wrap: wrap;
+    flex-shrink: 1;
+    justify-content: center;
+    gap: 24px 40px;
+    width: 100%;
+    padding: 0 20px;
+  }
+
+  .logo-marquee-group[aria-hidden="true"] {
+    display: none;
   }
 }
 
