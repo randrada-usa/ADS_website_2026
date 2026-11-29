@@ -93,7 +93,7 @@ export function PartnersMarquee() {
     >
       <div className="partners-heading">
         <h2 id="partners-heading">
-          Built alongside <span className="partners-accent">27 communities</span>.
+          Built alongside <span className="partners-accent">25 communities</span>.
         </h2>
         <p>
           Companies, campus organizations and developer chapters we’ve hosted,
