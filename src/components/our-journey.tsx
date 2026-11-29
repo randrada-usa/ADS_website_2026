@@ -95,7 +95,7 @@ export function OurJourney() {
       <div className="container">
         <div className="journey-header">
           <h2 className="journey-title">
-            <span className="gradient-text">Our Journey</span>
+            <span className="heading-accent">Our Journey</span>
           </h2>
           <div className="journey-subline" aria-hidden="true">
             <span className="journey-subline-bar" />
