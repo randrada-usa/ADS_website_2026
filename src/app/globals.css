@@ -19,7 +19,6 @@
   --red: #df5b5b;
   /* Text shades for headline accents and tints for panels (APPLIED colour families). */
   --teal-text: #356c62;
-  --gold: #896020;
   --orange-text: #c4622d;
   --tint-blue: #e6ebf1;
   --tint-teal: #eaf4f2;
@@ -1445,10 +1444,6 @@ button:disabled {
   color: var(--orange-text);
 }
 
-.heading-accent--gold {
-  color: var(--gold);
-}
-
 .underlined {
   position: relative;
   z-index: 0;
@@ -2110,8 +2105,8 @@ button:disabled {
 }
 
 .category-event {
-  background: #fbecd4;
-  color: #896020;
+  background: var(--tint-orange);
+  color: var(--orange-text);
 }
 
 .demo-label {
@@ -3360,15 +3355,6 @@ a.footer-contact-row:hover {
     right: -90px;
     width: 180px;
   }
-}
-
-.editorial-note {
-  font-size: 14px;
-  color: #7c612e;
-  border-left: 3px solid var(--yellow);
-  background: #fdf7e8;
-  padding: 10px 13px;
-  margin: 0 0 25px;
 }
 
 .filter-row {
@@ -5671,7 +5657,7 @@ a.social-icon:active {
 }
 
 .partners-accent {
-  color: var(--gold);
+  color: var(--orange-text);
 }
 
 .partners-heading p {

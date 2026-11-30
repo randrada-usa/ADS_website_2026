@@ -37,7 +37,7 @@ export default async function TeamPage() {
           <>
             Different minds.
             <br />
-            <span className="heading-accent heading-accent--gold">One amazing team.</span>
+            <span className="heading-accent heading-accent--red">One amazing team.</span>
           </>
         }
         description="Meet the leadership bringing our community together and helping good ideas find their way."
