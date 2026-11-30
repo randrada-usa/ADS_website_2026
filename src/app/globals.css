@@ -6694,6 +6694,32 @@ a.social-icon:active {
   z-index: 1;
 }
 
+/* Desktop rows differ in height, so each row draws its own full stretch of
+   the line (bridging half the 28px gap above and below) instead of reaching
+   down toward the next badge. */
+@media (min-width: 851px) {
+  .journey-item.journey-item::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -14px;
+    bottom: -14px;
+    height: auto;
+    width: 2px;
+    background: var(--ink);
+    transform: translateX(-50%);
+    z-index: 1;
+  }
+
+  .journey-item.journey-item:first-child::after {
+    top: 50%;
+  }
+
+  .journey-item.journey-item:last-child::after {
+    bottom: 50%;
+  }
+}
+
 .journey-item>* {
   grid-row: 1;
 }
@@ -6876,24 +6902,30 @@ a.social-icon:active {
 }
 
 /* Badge Color Themes matching the reference mockup */
-.journey-badge-blue {
-  background: #356291;
+/* One colour per milestone, shared by its badges and its flip button. */
+.journey-item-blue {
+  --journey-color: #356291;
 }
 
-.journey-badge-teal {
-  background: #4e9b8f;
+.journey-item-teal {
+  --journey-color: #4e9b8f;
 }
 
-.journey-badge-yellow {
-  background: #e5a83b;
+.journey-item-yellow {
+  --journey-color: #e5a83b;
 }
 
-.journey-badge-orange {
-  background: #df6b49;
+.journey-item-orange {
+  --journey-color: #df6b49;
 }
 
-.journey-badge-red {
-  background: #df5b5b;
+.journey-item-red {
+  --journey-color: #df5b5b;
+}
+
+.journey-card-badge,
+.journey-year-badge {
+  background: var(--journey-color);
 }
 
 /* Responsive adjustments */
@@ -7105,9 +7137,9 @@ a.social-icon:active {
     padding: 0;
     border: 1.5px solid var(--ink);
     border-radius: 50%;
-    background: var(--paper);
+    background: var(--journey-color);
     box-shadow: 1.5px 1.5px 0 var(--ink);
-    color: var(--ink);
+    color: white;
     cursor: pointer;
   }
 
