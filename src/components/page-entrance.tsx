@@ -8,7 +8,6 @@ const targetsSelector = [
   ".page-intro > h1",
   ".page-intro > p",
   ".page-intro > .page-intro-addy",
-  ".page-intro > .intro-spark",
   ".featured-event",
   ".about-story > .story-art",
   ".about-story > div:last-child",
@@ -78,7 +77,6 @@ export function PageEntrance() {
               const artwork = element.matches(
                 ".story-art, .department-emblem, .department-photo",
               );
-              const spark = element.matches(".intro-spark");
               const compact = matchMedia("(max-width: 850px)").matches;
               const siblings = Array.from(
                 element.parentElement?.children ?? [],
@@ -113,36 +111,32 @@ export function PageEntrance() {
                               ? 64
                               : 55
                           : 28),
-                  scale: spark
-                    ? 0.4
-                    : emblem
-                      ? 0.72
-                      : isAdy
-                        ? 0.88
-                        : card || artwork
-                          ? 0.94
-                          : isBack
-                            ? 0.96
-                            : 0.98,
+                  scale: emblem
+                    ? 0.72
+                    : isAdy
+                      ? 0.88
+                      : card || artwork
+                        ? 0.94
+                        : isBack
+                          ? 0.96
+                          : 0.98,
                   rotation:
                     rotation +
                     (emblem
                       ? -12
-                      : spark
-                        ? -60
-                        : isAdy
-                          ? -3
-                          : card
-                            ? isRowPopCard
-                              ? column % 2
-                                ? 2.5
-                                : -2.5
-                              : index % 2
-                                ? 2
-                                : -2
-                            : artwork
-                              ? -2
-                              : 0),
+                      : isAdy
+                        ? -3
+                        : card
+                          ? isRowPopCard
+                            ? column % 2
+                              ? 2.5
+                              : -2.5
+                            : index % 2
+                              ? 2
+                              : -2
+                          : artwork
+                            ? -2
+                            : 0),
                 },
                 {
                   opacity: 1,
@@ -167,16 +161,14 @@ export function PageEntrance() {
                           ? column * 0.13
                           : card
                             ? (index % Math.min(columns, 4)) * 0.16
-                            : spark
-                              ? 0.3
-                              : element.parentElement?.matches(
-                                    ".page-intro, .department-intro, .department-hero > div:first-child, .department-links",
-                                  )
-                                ? Math.min(index, 4) * 0.1
-                                : 0,
+                            : element.parentElement?.matches(
+                                  ".page-intro, .department-intro, .department-hero > div:first-child, .department-links",
+                                )
+                              ? Math.min(index, 4) * 0.1
+                              : 0,
                   ease: isRowPopCard
                     ? "back.out(1.35)"
-                    : isAdy || card || artwork || spark
+                    : isAdy || card || artwork
                       ? "back.out(1.2)"
                       : "power3.out",
                   paused: true,

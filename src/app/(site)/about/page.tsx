@@ -3,7 +3,6 @@ import Image from "next/image";
 import { getContent } from "@/lib/content";
 import { PageEntrance } from "@/components/page-entrance";
 import { PageIntro, ButtonLink } from "@/components/ui";
-import { Spark } from "@/components/icons";
 import { AdyInteractive } from "@/components/ady-interactive";
 
 export const metadata: Metadata = { title: "About" };
@@ -42,7 +41,6 @@ export default async function AboutPage() {
       </PageIntro>
       <section className="container section about-story">
         <div className="about-story-bg" aria-hidden="true">
-          <span className="about-story-circle-left" />
           <span className="about-story-satellite" />
           <span className="about-story-circle-right" />
         </div>
@@ -54,7 +52,6 @@ export default async function AboutPage() {
         </div>
         <div className="story-art" aria-hidden="true">
           <span>&lt;</span>
-          <Spark />
           <span>/&gt;</span>
           <p>Made of different minds.</p>
         </div>
