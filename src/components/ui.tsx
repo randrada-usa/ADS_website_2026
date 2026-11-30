@@ -170,10 +170,13 @@ export function MemberCard({
   member,
   color = "#3C6597",
   className,
+  preload = false,
 }: {
   member: Member;
   color?: string;
   className?: string;
+  /** Above-the-fold portraits: fetch the larger JPEG early from <head>. */
+  preload?: boolean;
 }) {
   return (
     <article
@@ -187,6 +190,8 @@ export function MemberCard({
             alt={`Portrait of ${member.name}`}
             fill
             sizes="(max-width: 600px) 45vw, 25vw"
+            quality={90}
+            preload={preload}
           />
         ) : (
           <svg

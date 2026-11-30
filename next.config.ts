@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
     webpackBuildWorker: false,
   },
   images: {
+    // 90 is used for member portraits (issue #75); 75 stays the default.
+    qualities: [75, 90],
     remotePatterns: [
       { protocol: "https", hostname: "cdn.sanity.io", pathname: "/images/**" },
     ],
