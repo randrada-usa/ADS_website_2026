@@ -64,11 +64,11 @@ export const departments: Department[] = [
 ];
 
 const executiveOfficers: { name: string; position: string; portrait?: string }[] = [
-  { name: "Glaiza Mae Salvaloza", position: "Chief Executive Officer", portrait: "/assets/members/executives/salvaloza.webp" },
-  { name: "Rizza Mia Abogadil", position: "Co-Chief Executive Officer", portrait: "/assets/members/executives/abogadil.webp" },
-  { name: "Val Ryan Flores", position: "Executive Secretary", portrait: "/assets/members/executives/flores.webp" },
-  { name: "KC Labergue", position: "Assistant Executive Secretary", portrait: "/assets/members/executives/labergue.webp" },
-  { name: "Juana Suzy A. Lobaton", position: "Adviser", portrait: "/assets/members/executives/lobaton.webp" },
+  { name: "Glaiza Mae Salvaloza", position: "Chief Executive Officer", portrait: "/assets/members/executives/salvaloza.jpg" },
+  { name: "Rizza Mia Abogadil", position: "Co-Chief Executive Officer", portrait: "/assets/members/executives/abogadil.jpg" },
+  { name: "Val Ryan Flores", position: "Executive Secretary", portrait: "/assets/members/executives/flores.jpg" },
+  { name: "KC Labergue", position: "Assistant Executive Secretary", portrait: "/assets/members/executives/labergue.jpg" },
+  { name: "Juana Suzy A. Lobaton", position: "Adviser", portrait: "/assets/members/executives/lobaton.jpg" },
 ];
 
 const departmentHeads: Record<
@@ -78,27 +78,27 @@ const departmentHeads: Record<
   communications: {
     name: "Gabriel Ferrera",
     position: "Chief Communications Officer",
-    portrait: "/assets/members/executives/ferrera.webp",
+    portrait: "/assets/members/executives/ferrera.jpg",
   },
   technology: {
     name: "Justine Smith Rendaje",
     position: "Chief Technology Officer",
-    portrait: "/assets/members/technology/rendaje.webp",
+    portrait: "/assets/members/technology/rendaje.jpg",
   },
   finance: {
     name: "Arlyn Joy Aurelio",
     position: "Chief Finance Officer",
-    portrait: "/assets/members/executives/aurelio.webp",
+    portrait: "/assets/members/executives/aurelio.jpg",
   },
   legal: {
     name: "Mary Tiffany Sumalde",
     position: "Chief Legal Officer",
-    portrait: "/assets/members/legal/sumalde.webp",
+    portrait: "/assets/members/legal/sumalde.jpg",
   },
   operations: {
     name: "Centauri Alpha",
     position: "Chief Operation Officer",
-    portrait: "/assets/members/executives/alpha.webp",
+    portrait: "/assets/members/executives/alpha.jpg",
   },
 };
 
@@ -108,25 +108,25 @@ const departmentRosters: Partial<
   Record<Department["slug"], { name: string; position: string; portrait?: string }[]>
 > = {
   technology: [
-    { name: "Rey Jane Andrada", position: "Web Development Lead", portrait: "/assets/members/technology/andrada.webp" },
-    { name: "John Jessienel Arquesola", position: "UI/UX Lead", portrait: "/assets/members/technology/arquesola.webp" },
-    { name: "Carl Dominic Ferrariz", position: "Game Development Lead", portrait: "/assets/members/technology/ferrariz.webp" },
-    { name: "Janwel Gilo", position: "Game Developer", portrait: "/assets/members/technology/gilo.webp" },
-    { name: "Shanlhie Claude Lawrence Meñez", position: "UI/UX Designer", portrait: "/assets/members/technology/menez.webp" },
-    { name: "Theodore Samuel Navarro", position: "Developer", portrait: "/assets/members/technology/navarro.webp" },
-    { name: "Adrian Justin Salinas", position: "Developer", portrait: "/assets/members/technology/salinas.webp" },
-    { name: "Matthew Tabat", position: "Developer", portrait: "/assets/members/technology/tabat.webp" },
+    { name: "Rey Jane Andrada", position: "Web Development Lead", portrait: "/assets/members/technology/andrada.jpg" },
+    { name: "John Jessienel Arquesola", position: "UI/UX Lead", portrait: "/assets/members/technology/arquesola.jpg" },
+    { name: "Carl Dominic Ferrariz", position: "Game Development Lead", portrait: "/assets/members/technology/ferrariz.jpg" },
+    { name: "Janwel Gilo", position: "Game Developer", portrait: "/assets/members/technology/gilo.jpg" },
+    { name: "Shanlhie Claude Lawrence Meñez", position: "UI/UX Designer", portrait: "/assets/members/technology/menez.jpg" },
+    { name: "Theodore Samuel Navarro", position: "Developer", portrait: "/assets/members/technology/navarro.jpg" },
+    { name: "Adrian Justin Salinas", position: "Developer", portrait: "/assets/members/technology/salinas.jpg" },
+    { name: "Matthew Tabat", position: "Developer", portrait: "/assets/members/technology/tabat.jpg" },
   ],
   legal: [
-    { name: "Kristian Glen Dellera", position: "Deputy Legal Counsel", portrait: "/assets/members/legal/dellera.webp" },
-    { name: "Cris Emmanuel Mariñas", position: "Compliance Officer", portrait: "/assets/members/legal/marinas.webp" },
+    { name: "Kristian Glen Dellera", position: "Deputy Legal Counsel", portrait: "/assets/members/legal/dellera.jpg" },
+    { name: "Cris Emmanuel Mariñas", position: "Compliance Officer", portrait: "/assets/members/legal/marinas.jpg" },
   ],
   operations: [
-    { name: "Hazel Marie Garganera", position: "Assistant Logistics", portrait: "/assets/members/operations/garganera.webp" },
-    { name: "Gerard Elian Mones", position: "Community Development Head", portrait: "/assets/members/operations/mones.webp" },
-    { name: "Valdez", position: "Assistant PR Lead", portrait: "/assets/members/operations/valdez.webp" },
-    { name: "Janicah Lieh Vasquez", position: "Assistant Logistics", portrait: "/assets/members/operations/vasquez.webp" },
-    { name: "Paul Villacastin", position: "Logistics Head", portrait: "/assets/members/operations/villacastin.webp" },
+    { name: "Hazel Marie Garganera", position: "Assistant Logistics", portrait: "/assets/members/operations/garganera.jpg" },
+    { name: "Gerard Elian Mones", position: "Community Development Head", portrait: "/assets/members/operations/mones.jpg" },
+    { name: "Valdez", position: "Assistant PR Lead", portrait: "/assets/members/operations/valdez.jpg" },
+    { name: "Janicah Lieh Vasquez", position: "Assistant Logistics", portrait: "/assets/members/operations/vasquez.jpg" },
+    { name: "Paul Villacastin", position: "Logistics Head", portrait: "/assets/members/operations/villacastin.jpg" },
   ],
 };
 

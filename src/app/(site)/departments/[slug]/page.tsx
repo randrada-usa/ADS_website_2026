@@ -18,10 +18,10 @@ import { Arrow, BackArrowIcon } from "@/components/icons";
 type Props = { params: Promise<{ slug: string }> };
 // Portrait group photos; departments without one keep the emblem tile.
 const groupPhotos: Partial<Record<DepartmentSlug, string>> = {
-  communications: "/assets/members/communications/group.webp",
-  technology: "/assets/members/technology/group.webp",
-  legal: "/assets/members/legal/group.webp",
-  operations: "/assets/members/operations/group.webp",
+  communications: "/assets/members/communications/group.jpg",
+  technology: "/assets/members/technology/group.jpg",
+  legal: "/assets/members/legal/group.jpg",
+  operations: "/assets/members/operations/group.jpg",
 };
 // Plain-words summary of what each department does, shown after its purpose.
 const plainSummaries: Record<DepartmentSlug, string> = {
@@ -85,9 +85,10 @@ export default async function DepartmentPage({ params }: Props) {
                 className="department-photo-image"
                 src={groupPhoto}
                 alt={`${dept.name} Department group photo`}
-                width={801}
-                height={1200}
+                width={1001}
+                height={1500}
                 sizes="(max-width: 850px) min(78vw, 320px), 340px"
+                quality={90}
                 fetchPriority="high"
                 loading="eager"
               />

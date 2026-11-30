@@ -61,10 +61,11 @@ export default async function TeamPage() {
         </div>
         {rosterMembers.length ? (
           <div className="member-grid">
-            {rosterMembers.map((member) => (
+            {rosterMembers.map((member, index) => (
               <MemberCard
                 key={member._id}
                 member={member}
+                preload={index < 4}
                 className={
                   member._id === "addy-mascot" ? "member-card-addy" : undefined
                 }

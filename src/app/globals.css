@@ -207,6 +207,12 @@ button:disabled {
   background-size: 24px 24px;
 }
 
+/* Department pages: pin the grid to the viewport so content (including the
+   pinned, sideways-scrolling member panel) moves over a still grid. */
+.website:has(.department-page) {
+  background-attachment: fixed;
+}
+
 .website h1,
 .website h2,
 .website h3 {
