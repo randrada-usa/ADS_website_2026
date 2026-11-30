@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import type { Activity, Department, Member, SiteSettings } from "@/lib/types";
 import { activityHref, formatDate, safeEmail } from "@/lib/utils";
-import { AdsMark, Arrow, CalendarIcon, LocationIcon, MailIcon, Spark } from "./icons";
+import { AdsMark, Arrow, CalendarIcon, LocationIcon, MailIcon } from "./icons";
 import { SocialIcons } from "./social-icons";
 import { BackButton } from "./back-button";
 
@@ -132,7 +132,6 @@ export function ActivityCard({
           />
         ) : (
           <div className="image-placeholder">
-            <Spark />
             <span>Photo coming soon</span>
           </div>
         )}
@@ -171,12 +170,15 @@ export function MemberCard({
   color = "#3C6597",
   className,
   preload = false,
+  loading,
 }: {
   member: Member;
   color?: string;
   className?: string;
   /** Above-the-fold portraits: fetch the larger JPEG early from <head>. */
   preload?: boolean;
+  /** "eager" for portraits that start off-screen inside a slider. */
+  loading?: "eager" | "lazy";
 }) {
   return (
     <article
@@ -192,6 +194,7 @@ export function MemberCard({
             sizes="(max-width: 600px) 45vw, 25vw"
             quality={90}
             preload={preload}
+            loading={preload ? undefined : loading}
           />
         ) : (
           <svg
@@ -242,7 +245,6 @@ export function PageIntro({
       <h1>{title}</h1>
       {description && <p>{description}</p>}
       {children}
-      <Spark className="intro-spark" />
     </section>
   );
 }
@@ -250,7 +252,6 @@ export function PageIntro({
 export function EmptyState({ children }: { children: ReactNode }) {
   return (
     <div className="empty-state">
-      <Spark />
       <p>{children}</p>
     </div>
   );
