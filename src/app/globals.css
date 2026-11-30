@@ -6734,7 +6734,7 @@ a.social-icon:active {
   justify-content: flex-end;
 }
 
-.journey-item-left .journey-card {
+.journey-item-left .journey-flip {
   order: 1;
 }
 
@@ -6742,14 +6742,16 @@ a.social-icon:active {
   order: 2;
 }
 
-.journey-item-left .journey-empty-slot {
+.journey-item-left .journey-photo-slot {
   grid-column: 3;
   grid-row: 1;
+  justify-content: flex-start;
 }
 
-.journey-item-right .journey-empty-slot {
+.journey-item-right .journey-photo-slot {
   grid-column: 1;
   grid-row: 1;
+  justify-content: flex-end;
 }
 
 .journey-item-right .journey-card-wrapper {
@@ -6762,8 +6764,19 @@ a.social-icon:active {
   order: 1;
 }
 
-.journey-item-right .journey-card {
+.journey-item-right .journey-flip {
   order: 2;
+}
+
+/* Flip card: wider screens show only the story side. */
+.journey-flip {
+  width: 100%;
+  max-width: 420px;
+}
+
+.journey-flip-back,
+.journey-flip-toggle {
+  display: none;
 }
 
 .journey-connector {
@@ -6819,6 +6832,47 @@ a.social-icon:active {
 .journey-card-text strong {
   font-weight: 700;
   color: var(--ink);
+}
+
+/* Photo holder: sits opposite its card, inset by the connector's width,
+   tilted away from the timeline like a pinned snapshot. */
+.journey-photo-slot {
+  display: flex;
+  padding-inline: 36px;
+}
+
+.journey-photo {
+  width: 100%;
+  max-width: 220px;
+  padding: 7px;
+  background: white;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 4px 5px 0 var(--ink);
+}
+
+.journey-photo-media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.journey-photo-media img {
+  object-fit: cover;
+}
+
+.journey-item-left .journey-photo {
+  rotate: 3deg;
+}
+
+.journey-item-right .journey-photo {
+  rotate: -3deg;
 }
 
 /* Badge Color Themes matching the reference mockup */
@@ -6888,12 +6942,38 @@ a.social-icon:active {
     display: none;
   }
 
-  .journey-card {
+  .journey-card,
+  .journey-flip {
     max-width: 100%;
   }
 
-  .journey-empty-slot {
-    display: none;
+  /* Tablets: the photo sits to the right of its card. */
+  .journey-item {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 22px;
+  }
+
+  .journey-card-wrapper {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .journey-item .journey-photo-slot {
+    flex: 0 0 170px;
+    padding-inline: 0;
+  }
+
+  .journey-photo {
+    max-width: 100%;
+  }
+
+  .journey-item .journey-photo {
+    rotate: -2deg;
+  }
+
+  .journey-item:nth-child(even) .journey-photo {
+    rotate: 2deg;
   }
 
   .journey-items {
@@ -6963,6 +7043,86 @@ a.social-icon:active {
   .journey-card-text {
     font-size: 15px;
     line-height: 1.55;
+  }
+
+  /* Phones: no photo column; each card flips over to show its photo. */
+  .journey-photo-slot {
+    display: none;
+  }
+
+  .journey-flip {
+    perspective: 1200px;
+    cursor: pointer;
+  }
+
+  .journey-flip-inner {
+    display: grid;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .journey-flip.is-flipped .journey-flip-inner {
+    transform: rotateY(180deg);
+  }
+
+  .journey-flip-front,
+  .journey-flip-back {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    backface-visibility: hidden;
+  }
+
+  .journey-flip-front:hover {
+    transform: none;
+  }
+
+  .journey-item .journey-flip .journey-flip-back {
+    rotate: none;
+  }
+
+  .journey-flip-back {
+    position: relative;
+    max-width: none;
+    padding: 24px 10px 10px;
+    transform: rotateY(180deg);
+  }
+
+  .journey-flip-back .journey-photo-media {
+    flex: 1;
+    min-height: 120px;
+    aspect-ratio: auto;
+  }
+
+  .journey-flip-toggle {
+    display: grid;
+    place-items: center;
+    align-self: flex-end;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    margin-top: auto;
+    padding: 0;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    background: var(--paper);
+    box-shadow: 1.5px 1.5px 0 var(--ink);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .journey-flip-front .journey-card-text {
+    margin-bottom: 12px;
+  }
+
+  .journey-flip-back .journey-flip-toggle {
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 550px) and (prefers-reduced-motion: reduce) {
+  .journey-flip-inner {
+    transition: none;
   }
 }
 
