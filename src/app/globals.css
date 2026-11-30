@@ -2894,8 +2894,14 @@ a.footer-contact-row:hover {
   font-size: 14px;
 }
 
-.footer-credits a {
+.footer-credits a,
+.footer-credit-links>span {
   color: var(--ink);
+}
+
+/* Each sentence wraps as a unit, so a line breaks between them first. */
+.footer-copyright>span {
+  display: inline-block;
 }
 
 .footer-credit-links {
@@ -3048,6 +3054,7 @@ a.footer-contact-row:hover {
     gap: 7px;
     padding-block: 22px 28px;
     line-height: 1.7;
+    text-align: center;
   }
 
   .footer-credit-links {

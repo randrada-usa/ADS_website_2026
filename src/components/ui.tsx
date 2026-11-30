@@ -312,11 +312,11 @@ export function Footer({ settings }: { settings: SiteSettings }) {
           </section>
         </div>
         <div className="footer-credits" aria-label="Website credits">
-          <span>© {new Date().getFullYear()} Augustinian Developer Society. All rights reserved.</span>
+          <span className="footer-copyright">
+            <span>© {new Date().getFullYear()} Augustinian Developer Society.</span>{" "}
+            <span>All rights reserved.</span>
+          </span>
           <span className="footer-credit-links">
-            <a href="https://mesite-nine.vercel.app/" target="_blank" rel="noreferrer">
-              @tin
-            </a>
             <a href="https://devbyrey.me/" target="_blank" rel="noreferrer">
               @reyands
             </a>
@@ -343,6 +343,10 @@ export function Footer({ settings }: { settings: SiteSettings }) {
               rel="noreferrer"
             >
               @gly
+            </a>
+            <span>@markuly</span>
+            <a href="https://mesite-nine.vercel.app/" target="_blank" rel="noreferrer">
+              @tin
             </a>
           </span>
         </div>
