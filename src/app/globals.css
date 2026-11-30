@@ -189,8 +189,7 @@ button:disabled {
 }
 
 :focus-visible {
-  outline: 3px solid var(--blue);
-  outline-offset: 5px;
+  outline: none;
 }
 
 ::selection {
@@ -539,7 +538,8 @@ button:disabled {
 
 .website main section.department-section>div.department-background-art {
   position: absolute;
-  z-index: 2;
+  /* Below the section content (z-index 1) so the ball never covers text. */
+  z-index: 0;
   inset-inline: 0;
   inset-block: 0;
   overflow: hidden;
@@ -656,51 +656,74 @@ button:disabled {
     transform: rotate(-45deg);
   }
 
+  /* Full-screen menu: fills everything below the navbar and slides in
+     from the right. The navbar is already opaque here, so drop its blur
+     and transform: either would trap the fixed panel inside the bar. */
+  .site-header .nav-shell {
+    backdrop-filter: none;
+    transform: none;
+  }
+
   .mobile-menu {
-    /* Keep the compact navigation menu visually connected to the navbar. */
     display: block;
-    position: absolute;
-    top: calc(100% + 9px);
-    right: -1px;
-    left: -1px;
-    z-index: 0;
-    width: auto;
-    max-width: none;
-    border: 1px solid var(--ink);
-    border-radius: 18px;
-    background: var(--mobile-nav-surface);
-    box-shadow: 0 1px 0 var(--ink);
-    overflow: clip;
-    opacity: 0;
+    position: fixed;
+    /* Tuck 2px under the bar and sit beneath it (z-index -1 inside the
+       header's stacking context): the bar's border and shadow always paint
+       over the panel at full thickness, with no gap at any display scale. */
+    top: calc(var(--menu-top, var(--site-chrome-height)) - 2px);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    background: var(--paper);
+    transform: translateX(100%);
     visibility: hidden;
     pointer-events: none;
     transition:
-      opacity 220ms ease,
-      visibility 0s 220ms;
+      transform 420ms var(--nav-easing),
+      visibility 0s 420ms;
   }
 
   .site-header.is-menu-open .mobile-menu {
-    opacity: 1;
+    transform: translateX(0);
     visibility: visible;
     pointer-events: auto;
-    transition-delay: 0s;
+    transition:
+      transform 420ms var(--nav-easing),
+      visibility 0s 0s;
+  }
+
+  /* The page behind stays put while the menu covers it. */
+  html:has(.site-header.is-menu-open) {
+    overflow: hidden;
   }
 
   .mobile-menu-clip {
-    min-height: 0;
+    height: 100%;
     overflow: hidden;
-    border-radius: inherit;
   }
 
+  /* Never scrolls: the rows shrink to make room for the Home list. */
   .mobile-menu-content {
-    max-height: calc(100dvh - 88px);
-    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
     overscroll-behavior: contain;
-    padding: 8px 22px 20px;
+    padding: 4px max(24px, 6vw) clamp(12px, 2.4dvh, 24px);
   }
 
   .mobile-home {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: center;
     border-bottom: 1px solid var(--line);
+  }
+
+  .mobile-menu-content>a {
+    flex: 1 1 0;
+    align-items: center;
   }
 
   .mobile-home-trigger {
@@ -711,14 +734,21 @@ button:disabled {
     width: 100%;
     align-items: center;
     justify-content: space-between;
-    padding: 14px 0;
+    padding: clamp(10px, 1.8dvh, 18px) 0;
     border: 0;
     background: transparent;
     color: var(--ink);
     font: inherit;
-    font-size: 17px;
+    font-size: clamp(18px, 4.6vw, 24px);
     text-align: left;
     cursor: pointer;
+    /* Closed: fill the row so the blue line sits on the grey divider, like
+       the other rows. Open: hug the label so the line sits under "Home". */
+    flex: 1 1 auto;
+  }
+
+  .mobile-home.is-open .mobile-home-trigger {
+    flex: 0 0 auto;
   }
 
   .mobile-home-trigger::after {
@@ -773,10 +803,10 @@ button:disabled {
   .mobile-home-list a {
     display: block;
     margin-left: 8px;
-    padding: 10px 14px;
+    padding: clamp(5px, 1.1dvh, 10px) 14px;
     border-left: 3px solid var(--blue);
     color: var(--muted);
-    font-size: 16px;
+    font-size: 15px;
     transition:
       background 180ms ease,
       color 180ms ease,
@@ -784,7 +814,7 @@ button:disabled {
   }
 
   .mobile-home-list a:first-child {
-    margin-top: 12px;
+    margin-top: 6px;
   }
 
   .mobile-home-list a:nth-child(5n + 2) {
@@ -804,7 +834,7 @@ button:disabled {
   }
 
   .mobile-home-list a:last-child {
-    margin-bottom: 10px;
+    margin-bottom: 6px;
   }
 
   .mobile-home-list a:hover,
@@ -826,9 +856,9 @@ button:disabled {
     display: flex;
     position: relative;
     justify-content: space-between;
-    padding: 14px 0;
+    padding: clamp(10px, 1.8dvh, 18px) 0;
     border-bottom: 1px solid var(--line);
-    font-size: 17px;
+    font-size: clamp(18px, 4.6vw, 24px);
   }
 
   .mobile-menu-content>a:nth-of-type(2) {
@@ -862,8 +892,10 @@ button:disabled {
   }
 
   .mobile-socials {
+    flex: 0 0 auto;
+    margin-top: auto;
     border-top: 0;
-    padding-top: 16px;
+    padding-top: clamp(10px, 2dvh, 24px);
   }
 
   .mobile-socials .nav-socials {
@@ -872,13 +904,13 @@ button:disabled {
   }
 
   .mobile-socials .social-icon {
-    width: 48px;
-    height: 48px;
+    width: 40px;
+    height: 40px;
   }
 
   .mobile-socials .social-logo {
-    width: 32px;
-    height: 32px;
+    width: 28px;
+    height: 28px;
   }
 }
 
@@ -1054,11 +1086,11 @@ button:disabled {
 
 .button-orange {
   color: white;
-  background: #c45130;
+  background: var(--orange);
 }
 
 .button-orange:hover {
-  background: #aa4528;
+  background: #cf6f49;
 }
 
 .button-yellow {
@@ -1237,16 +1269,6 @@ button:disabled {
   top: 25px;
   right: 20px;
   z-index: 0;
-}
-
-.hero-spark {
-  position: absolute;
-  width: 74px;
-  color: var(--yellow);
-  bottom: 64px;
-  left: 22px;
-  z-index: 3;
-  transform: rotate(10deg);
 }
 
 .floating-label {
@@ -1491,7 +1513,7 @@ button:disabled {
 
 .about-bg-circle {
   position: absolute;
-  z-index: 1;
+  z-index: 0;
   display: block;
   aspect-ratio: 1;
   border-radius: 50%;
@@ -1801,11 +1823,6 @@ button:disabled {
   -webkit-tap-highlight-color: transparent;
 }
 
-.initiative-photo-stack:focus-visible:not([data-pointer-focus]) {
-  outline: 2px solid var(--blue);
-  outline-offset: 4px;
-  border-radius: 16px;
-}
 
 .initiative-photo-drag {
   position: absolute;
@@ -2142,10 +2159,6 @@ button:disabled {
   color: #507063;
   background: var(--sage);
   font-size: 14px;
-}
-
-.image-placeholder svg {
-  width: 65px;
 }
 
 .center-heading {
@@ -3094,15 +3107,6 @@ a.footer-contact-row:hover {
   margin: 24px 0 0;
 }
 
-.intro-spark {
-  position: absolute;
-  width: 65px;
-  color: var(--orange);
-  right: 30px;
-  top: 120px;
-  transform: rotate(12deg);
-}
-
 .page-intro:has(> .page-intro-addy) {
   min-height: 680px;
 }
@@ -3116,10 +3120,6 @@ a.footer-contact-row:hover {
   height: auto;
   pointer-events: none;
   user-select: none;
-}
-
-.page-intro:has(> .page-intro-addy) .intro-spark {
-  display: none;
 }
 
 /* ==========================================================================
@@ -3591,11 +3591,6 @@ a.footer-contact-row:hover {
   color: var(--orange);
 }
 
-.story-art>svg {
-  width: 70px;
-  color: var(--teal);
-}
-
 .story-art p {
   position: absolute;
   bottom: 26px;
@@ -3952,9 +3947,16 @@ a.footer-contact-row:hover {
   height: auto;
 }
 
-@media (min-width: 851px) {
+@media (width > 850px) {
+  /* The photo column hugs the framed photo (plus the logo tile's overhang),
+     and the copy takes only what is left, so the two never overlap. */
+  .department-hero:has(> .department-photo) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
   .department-photo {
-    margin-right: clamp(64px, calc(25vw - 197px), 164px);
+    width: clamp(220px, 24vw, 310px);
+    margin-right: clamp(56px, calc(25vw - 197px), 164px);
   }
 }
 
@@ -4249,6 +4251,20 @@ a.footer-contact-row:hover {
   .department-member-controls button:focus-visible {
     outline: 2px solid var(--department);
     outline-offset: 5px;
+  }
+}
+
+/* Phones held sideways are too short for the full list: let it scroll there. */
+@media (max-width: 1100px) and (max-height: 520px) {
+  .mobile-menu-content {
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 1100px) and (prefers-reduced-motion: reduce) {
+  .mobile-menu,
+  .site-header.is-menu-open .mobile-menu {
+    transition: none;
   }
 }
 
@@ -4598,11 +4614,6 @@ a.footer-contact-row:hover {
     font-size: 21px;
   }
 
-  .intro-spark {
-    right: 0;
-    width: 48px;
-  }
-
   .page-intro:has(> .page-intro-addy) {
     min-height: 620px;
   }
@@ -4739,10 +4750,6 @@ a.footer-contact-row:hover {
     font-size: 70px;
   }
 
-  .story-art>svg {
-    width: 45px;
-  }
-
   .page-intro:has(> .page-intro-addy) {
     min-height: 0;
   }
@@ -4777,6 +4784,17 @@ a.footer-contact-row:hover {
     margin: 0;
   }
 
+  /* Keep the intro copy in its own column, clear of Addy (tablet). */
+  .page-intro:has(> .about-intro-addy) > :is(h1, p) {
+    max-width: calc(100% - clamp(160px, 25vw, 240px) - 24px);
+  }
+
+  /* The narrower copy runs taller; keep it clear of the next section's
+     separator circle, which straddles the boundary line. */
+  .page-intro:has(> .about-intro-addy) {
+    padding-bottom: 96px;
+  }
+
   .about-intro-addy .ady-speech-bubble {
     top: -12px;
     right: calc(100% - 30px);
@@ -4797,6 +4815,23 @@ a.footer-contact-row:hover {
   .about-story .separator-circle-accent.separator-circle-teal {
     left: -28px;
     width: clamp(95px, 14vw, 120px);
+  }
+}
+
+/* Small tablets: no room beside the headline, so the speech bubble sits
+   above Addy with its tail pointing down at him. */
+@media (min-width: 651px) and (max-width: 720px) {
+  .about-intro-addy .ady-speech-bubble {
+    top: auto;
+    bottom: calc(100% + 14px);
+    right: 0;
+    transform-origin: bottom center;
+  }
+
+  .about-intro-addy .ady-bubble-tail {
+    right: 38%;
+    bottom: -30px;
+    transform: rotate(90deg);
   }
 }
 
@@ -4935,12 +4970,6 @@ a.footer-contact-row:hover {
     right: -5px;
     width: 85px;
     height: 85px;
-  }
-
-  .hero-spark {
-    bottom: 30px;
-    left: -15px;
-    width: 61px;
   }
 
   .hand-arrow {
@@ -5149,10 +5178,6 @@ a.footer-contact-row:hover {
     margin-top: 20px;
   }
 
-  .intro-spark {
-    display: none;
-  }
-
   .about-intro-addy {
     display: none;
   }
@@ -5246,10 +5271,6 @@ a.footer-contact-row:hover {
 
   .story-art>span {
     font-size: 100px;
-  }
-
-  .story-art>svg {
-    width: 60px;
   }
 
   .values-cards {
@@ -5513,10 +5534,6 @@ a.footer-contact-row:hover {
     height: 130px;
   }
 
-  .hero-spark {
-    width: 88px;
-  }
-
   .floating-label {
     padding: 13px 21px;
     font-size: 16px;
@@ -5670,7 +5687,7 @@ a.social-icon:active {
 }
 
 .partners-accent {
-  color: var(--orange-text);
+  color: var(--orange);
 }
 
 .partners-heading p {
@@ -6003,10 +6020,6 @@ a.social-icon:active {
   z-index: 1;
 }
 
-.website main section.page-intro > .intro-spark {
-  position: absolute;
-}
-
 /* Home: every section boundary gets the dark rule, even without a label
    (labelled sections already draw it through the label's ::before line). */
 .website main:has(> #home)>section+section:not(:has(> .section-boundary-label)) {
@@ -6059,7 +6072,7 @@ a.social-icon:active {
     0 14px 34px -4px rgba(0, 0, 0, 0.18),
     0 4px 12px rgba(0, 0, 0, 0.08);
   opacity: 1;
-  z-index: 2;
+  z-index: 0;
   pointer-events: none;
 }
 
@@ -6185,18 +6198,6 @@ a.social-icon:active {
 /* About Story Section Circles */
 .website main section.about-story {
   position: relative;
-}
-
-.about-story-circle-left {
-  position: absolute;
-  display: block;
-  top: 15%;
-  left: -50px;
-  width: clamp(110px, 11vw, 160px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--teal);
-  opacity: 1;
 }
 
 .about-story-satellite {
@@ -6355,18 +6356,6 @@ a.social-icon:active {
   opacity: 1;
 }
 
-.team-intro-satellite-coral {
-  position: absolute;
-  display: block;
-  top: 220px;
-  right: 260px;
-  width: clamp(16px, 1.6vw, 22px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--red);
-  opacity: 1;
-}
-
 .team-intro-circle-left {
   position: absolute;
   display: block;
@@ -6436,6 +6425,7 @@ a.social-icon:active {
   .team-intro-circle-right {
     width: 150px;
   }
+
 
   .separator-circle-accent {
     width: 80px;
@@ -7368,5 +7358,34 @@ a.social-icon:active {
     min-width: 193px;
     padding: 12px 22px;
     gap: 20px;
+  }
+}
+
+/* Phones: small satellite balls live in the page gutter at the screen edge,
+   never over text. (100% - 100vw) / 2 cancels the centred container's inset. */
+@media (max-width: 850px) {
+  .about-intro-satellite,
+  .about-story-satellite {
+    left: calc((100% - 100vw) / 2 + 3px);
+    right: auto;
+    width: 12px;
+  }
+
+  .events-circle-top-satellite,
+  .initiatives-catalog-satellite-tr,
+  .team-roster-satellite-2 {
+    right: calc((100% - 100vw) / 2 + 3px);
+    left: auto;
+    width: 12px;
+  }
+}
+
+/* Narrow phones: tuck the big blue About-intro ball into the top-right
+   corner, above the headline and clear of the Back button. */
+@media (max-width: 600px) {
+  .about-intro-circle-right {
+    top: -36px;
+    right: -44px;
+    width: 132px;
   }
 }
