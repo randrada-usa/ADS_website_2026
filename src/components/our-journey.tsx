@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { JourneyFlipCard } from "./journey-flip-card";
 
 interface JourneyMilestone {
   id: string;
@@ -86,6 +87,18 @@ const MILESTONES: JourneyMilestone[] = [
   },
 ];
 
+function JourneyPhotoMedia({ photo }: { photo?: JourneyMilestone["photo"] }) {
+  return (
+    <div className="journey-photo-media">
+      {photo ? (
+        <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 850px) 80vw, 260px" />
+      ) : (
+        <span>Photo coming soon</span>
+      )}
+    </div>
+  );
+}
+
 export function OurJourney() {
   return (
     <section className="journey-section" id="our-journey" aria-label="Our Journey">
@@ -114,12 +127,17 @@ export function OurJourney() {
                 className={`journey-item journey-item-${milestone.side} journey-item-${milestone.color}`}
               >
                 <div className="journey-card-wrapper">
-                  <div className="journey-card">
-                    <span className={`journey-card-badge journey-badge-${milestone.color}`}>
-                      {milestone.category}
-                    </span>
+                  <JourneyFlipCard
+                    label={milestone.category}
+                    badge={
+                      <span className={`journey-card-badge journey-badge-${milestone.color}`}>
+                        {milestone.category}
+                      </span>
+                    }
+                    photo={<JourneyPhotoMedia photo={milestone.photo} />}
+                  >
                     <p className="journey-card-text">{milestone.content}</p>
-                  </div>
+                  </JourneyFlipCard>
                   <div className="journey-connector" aria-hidden="true" />
                 </div>
 
@@ -131,18 +149,7 @@ export function OurJourney() {
 
                 <div className="journey-photo-slot">
                   <div className="journey-photo">
-                    <div className="journey-photo-media">
-                      {milestone.photo ? (
-                        <Image
-                          src={milestone.photo.src}
-                          alt={milestone.photo.alt}
-                          fill
-                          sizes="(max-width: 850px) 80vw, 400px"
-                        />
-                      ) : (
-                        <span>Photo coming soon</span>
-                      )}
-                    </div>
+                    <JourneyPhotoMedia photo={milestone.photo} />
                   </div>
                 </div>
               </div>
