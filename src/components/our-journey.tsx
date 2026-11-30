@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 
 interface JourneyMilestone {
@@ -7,6 +8,8 @@ interface JourneyMilestone {
   color: "blue" | "teal" | "yellow" | "orange" | "red";
   side: "left" | "right";
   content: ReactNode;
+  /** File under /public. Without it the holder shows a placeholder. */
+  photo?: { src: string; alt: string };
 }
 
 const MILESTONES: JourneyMilestone[] = [
@@ -126,7 +129,22 @@ export function OurJourney() {
                   </span>
                 </div>
 
-                <div className="journey-empty-slot" aria-hidden="true" />
+                <div className="journey-photo-slot">
+                  <div className="journey-photo">
+                    <div className="journey-photo-media">
+                      {milestone.photo ? (
+                        <Image
+                          src={milestone.photo.src}
+                          alt={milestone.photo.alt}
+                          fill
+                          sizes="(max-width: 850px) 80vw, 400px"
+                        />
+                      ) : (
+                        <span>Photo coming soon</span>
+                      )}
+                    </div>
+                  </div>
+                </div>
               </div>
             ))}
           </div>

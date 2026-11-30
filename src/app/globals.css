@@ -6756,14 +6756,16 @@ a.social-icon:active {
   order: 2;
 }
 
-.journey-item-left .journey-empty-slot {
+.journey-item-left .journey-photo-slot {
   grid-column: 3;
   grid-row: 1;
+  justify-content: flex-start;
 }
 
-.journey-item-right .journey-empty-slot {
+.journey-item-right .journey-photo-slot {
   grid-column: 1;
   grid-row: 1;
+  justify-content: flex-end;
 }
 
 .journey-item-right .journey-card-wrapper {
@@ -6833,6 +6835,38 @@ a.social-icon:active {
 .journey-card-text strong {
   font-weight: 700;
   color: var(--ink);
+}
+
+/* Photo holder: sits opposite its card, inset by the connector's width */
+.journey-photo-slot {
+  display: flex;
+  padding-inline: 36px;
+}
+
+.journey-photo {
+  width: 100%;
+  max-width: 320px;
+  padding: 8px;
+  background: white;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 4px 5px 0 var(--ink);
+}
+
+.journey-photo-media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.journey-photo-media img {
+  object-fit: cover;
 }
 
 /* Badge Color Themes matching the reference mockup */
@@ -6906,8 +6940,15 @@ a.social-icon:active {
     max-width: 100%;
   }
 
-  .journey-empty-slot {
-    display: none;
+  .journey-item .journey-photo-slot {
+    width: 100%;
+    padding-inline: 0;
+    margin-top: 16px;
+    justify-content: flex-start;
+  }
+
+  .journey-photo {
+    max-width: 100%;
   }
 
   .journey-items {
