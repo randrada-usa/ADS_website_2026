@@ -32,3 +32,19 @@ export function safeEmail(email?: string) {
     ? email
     : undefined;
 }
+
+// Words that only join phrases; an accent should never start on one.
+const JOINING_WORDS = new Set([
+  "and", "or", "of", "the", "for", "on", "in", "to", "a", "an", "with", "&",
+]);
+
+/** Splits a title into [lead, accent]: the last `count` words carry the
+    accent (the last word only for 1–2 word titles), extended backwards so it
+    never starts on a joining word ("AI on Media and Literacy" accents
+    "Media and Literacy", not "and Literacy"). */
+export function splitAccent(title: string, count = 2): [string, string] {
+  const words = title.trim().split(/\s+/);
+  let start = Math.max(1, words.length - (words.length <= 2 ? 1 : count));
+  while (start > 1 && JOINING_WORDS.has(words[start].toLowerCase())) start--;
+  return [words.slice(0, start).join(" "), words.slice(start).join(" ")];
+}
