@@ -6837,7 +6837,8 @@ a.social-icon:active {
   color: var(--ink);
 }
 
-/* Photo holder: sits opposite its card, inset by the connector's width */
+/* Photo holder: sits opposite its card, inset by the connector's width,
+   tilted away from the timeline like a pinned snapshot. */
 .journey-photo-slot {
   display: flex;
   padding-inline: 36px;
@@ -6845,8 +6846,8 @@ a.social-icon:active {
 
 .journey-photo {
   width: 100%;
-  max-width: 320px;
-  padding: 8px;
+  max-width: 220px;
+  padding: 7px;
   background: white;
   border: 2px solid var(--ink);
   border-radius: 12px;
@@ -6867,6 +6868,14 @@ a.social-icon:active {
 
 .journey-photo-media img {
   object-fit: cover;
+}
+
+.journey-item-left .journey-photo {
+  rotate: 3deg;
+}
+
+.journey-item-right .journey-photo {
+  rotate: -3deg;
 }
 
 /* Badge Color Themes matching the reference mockup */
@@ -6940,15 +6949,33 @@ a.social-icon:active {
     max-width: 100%;
   }
 
+  /* Tablets: the photo sits to the right of its card. */
+  .journey-item {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 22px;
+  }
+
+  .journey-card-wrapper {
+    flex: 1;
+    min-width: 0;
+  }
+
   .journey-item .journey-photo-slot {
-    width: 100%;
+    flex: 0 0 170px;
     padding-inline: 0;
-    margin-top: 16px;
-    justify-content: flex-start;
   }
 
   .journey-photo {
     max-width: 100%;
+  }
+
+  .journey-item .journey-photo {
+    rotate: -2deg;
+  }
+
+  .journey-item:nth-child(even) .journey-photo {
+    rotate: 2deg;
   }
 
   .journey-items {
@@ -7018,6 +7045,11 @@ a.social-icon:active {
   .journey-card-text {
     font-size: 15px;
     line-height: 1.55;
+  }
+
+  /* Phones: cards only; tablets keep the photo holders. */
+  .journey-photo-slot {
+    display: none;
   }
 }
 
