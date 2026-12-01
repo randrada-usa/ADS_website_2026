@@ -706,82 +706,125 @@ button:disabled {
     overflow: hidden;
   }
 
-  /* Never scrolls: the rows shrink to make room for the Home list. */
+  /* Big stacked links grouped at the top, each with a brand-colour marker.
+     Scrolls only when it must (small phones with Home open, sideways). */
   .mobile-menu-content {
+    --menu-divider: color-mix(in srgb, var(--ink) 20%, transparent);
     display: flex;
     flex-direction: column;
     height: 100%;
-    overflow: hidden;
+    overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 4px max(24px, 6vw) clamp(12px, 2.4dvh, 24px);
+    padding: clamp(10px, 2.6dvh, 32px) max(24px, calc((100% - 560px) / 2))
+      max(20px, env(safe-area-inset-bottom));
   }
 
   .mobile-home {
-    display: flex;
-    flex: 1 1 0;
-    flex-direction: column;
-    justify-content: center;
-    border-bottom: 1px solid var(--line);
+    --row-color: var(--blue);
+    border-bottom: 1px solid var(--menu-divider);
   }
 
+  .mobile-menu-content>a:nth-of-type(1) {
+    --row-color: var(--teal);
+  }
+
+  .mobile-menu-content>a:nth-of-type(2) {
+    --row-color: var(--yellow);
+  }
+
+  .mobile-menu-content>a:nth-of-type(3) {
+    --row-color: var(--orange);
+  }
+
+  .mobile-home-trigger,
   .mobile-menu-content>a {
-    flex: 1 1 0;
-    align-items: center;
-  }
-
-  .mobile-home-trigger {
-    --underline-start: var(--blue);
-    --underline-end: var(--teal);
-    position: relative;
     display: flex;
     width: 100%;
     align-items: center;
     justify-content: space-between;
-    padding: clamp(10px, 1.8dvh, 18px) 0;
+    padding: clamp(12px, 2.2dvh, 20px) 0;
     border: 0;
     background: transparent;
     color: var(--ink);
-    font: inherit;
-    font-size: clamp(18px, 4.6vw, 24px);
+    font-family: var(--font-display);
+    font-size: clamp(30px, 8.6vw, 48px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
     text-align: left;
     cursor: pointer;
-    /* Closed: fill the row so the blue line sits on the grey divider, like
-       the other rows. Open: hug the label so the line sits under "Home". */
-    flex: 1 1 auto;
   }
 
-  .mobile-home.is-open .mobile-home-trigger {
-    flex: 0 0 auto;
+  .mobile-menu-content>a {
+    border-bottom: 1px solid var(--menu-divider);
   }
 
-  .mobile-home-trigger::after {
-    content: "";
-    position: absolute;
-    right: 0;
-    bottom: -1px;
-    left: 0;
-    height: 3px;
+  .mobile-link-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: underline 0.14em transparent;
+    text-underline-offset: 0.16em;
+    text-decoration-skip-ink: none;
+    transition: text-decoration-color 200ms ease;
+  }
+
+  .mobile-link-dot {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--ink);
     border-radius: 4px;
-    background: var(--underline-start);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 200ms ease;
+    background: var(--row-color);
+    box-shadow: 1.5px 1.5px 0 var(--ink);
+    rotate: -8deg;
+    transition:
+      rotate 220ms var(--nav-easing),
+      scale 220ms var(--nav-easing);
   }
 
-  .mobile-home-trigger:hover::after,
-  .mobile-home-trigger:focus-visible::after,
-  .mobile-home-trigger.active::after,
-  .mobile-home.is-open .mobile-home-trigger::after {
-    transform: scaleX(1);
+  /* Current page (and hover): the marker straightens and grows, and the
+     label gets an underline in its colour. */
+  .mobile-home-trigger.active .mobile-link-label,
+  .mobile-menu-content>a[aria-current="page"] .mobile-link-label {
+    text-decoration-color: var(--row-color);
+  }
+
+  .mobile-home-trigger.active .mobile-link-dot,
+  .mobile-menu-content>a[aria-current="page"] .mobile-link-dot {
+    rotate: 0deg;
+    scale: 1.3;
+  }
+
+  /* Hover effects only where there is a real pointer (taps stick otherwise). */
+  @media (hover: hover) {
+    .mobile-home-trigger:hover .mobile-link-dot,
+    .mobile-menu-content>a:hover .mobile-link-dot {
+      rotate: 0deg;
+      scale: 1.3;
+    }
+
+    .mobile-menu-content>a:hover>svg {
+      translate: 3px -3px;
+    }
+  }
+
+  .mobile-menu-content>a>svg {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    transition: translate 200ms var(--nav-easing);
+  }
+
+  .mobile-home-trigger .home-chevron {
+    width: 26px;
+    height: 26px;
+    flex: none;
+    transition: transform 260ms var(--nav-easing);
   }
 
   .mobile-home.is-open .home-chevron {
     transform: rotate(180deg);
-  }
-
-  .mobile-home-trigger.active {
-    color: var(--ink);
-    font-weight: 600;
   }
 
   .mobile-home-panel {
@@ -837,7 +880,7 @@ button:disabled {
   }
 
   .mobile-home-list a:last-child {
-    margin-bottom: 6px;
+    margin-bottom: 14px;
   }
 
   .mobile-home-list a:hover,
@@ -853,52 +896,41 @@ button:disabled {
     font-weight: 700;
   }
 
-  .mobile-menu-content>a {
-    --underline-start: var(--teal);
-    --underline-end: var(--yellow);
+  .mobile-menu-footer {
     display: flex;
-    position: relative;
-    justify-content: space-between;
-    padding: clamp(10px, 1.8dvh, 18px) 0;
-    border-bottom: 1px solid var(--line);
-    font-size: clamp(18px, 4.6vw, 24px);
+    flex-direction: column;
+    gap: 18px;
+    /* Follows the links, so tall screens (tablets) have no empty middle. */
+    padding-top: clamp(28px, 5dvh, 48px);
   }
 
-  .mobile-menu-content>a:nth-of-type(2) {
-    --underline-start: var(--yellow);
-    --underline-end: var(--orange);
+  .mobile-contact {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 20px;
+    border: 1.5px solid var(--ink);
+    border-radius: 12px;
+    background: var(--blue);
+    box-shadow: 3px 3px 0 var(--ink);
+    color: white;
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    transition:
+      translate 120ms ease,
+      box-shadow 120ms ease;
   }
 
-  .mobile-menu-content>a:nth-of-type(3) {
-    --underline-start: var(--orange);
-    --underline-end: var(--red);
+  .mobile-contact:active {
+    translate: 2px 2px;
+    box-shadow: 1px 1px 0 var(--ink);
   }
 
-  .mobile-menu-content>a::after {
-    content: "";
-    position: absolute;
-    right: 0;
-    bottom: -1px;
-    left: 0;
-    height: 3px;
-    border-radius: 4px;
-    background: var(--underline-start);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 200ms ease;
-  }
-
-  .mobile-menu-content>a:hover::after,
-  .mobile-menu-content>a:focus-visible::after,
-  .mobile-menu-content>a[aria-current="page"]::after {
-    transform: scaleX(1);
-  }
-
-  .mobile-socials {
-    flex: 0 0 auto;
-    margin-top: auto;
-    border-top: 0;
-    padding-top: clamp(10px, 2dvh, 24px);
+  .mobile-contact svg {
+    width: 16px;
+    height: 16px;
   }
 
   .mobile-socials .nav-socials {
@@ -907,13 +939,13 @@ button:disabled {
   }
 
   .mobile-socials .social-icon {
-    width: 40px;
-    height: 40px;
+    width: 52px;
+    height: 52px;
   }
 
   .mobile-socials .social-logo {
-    width: 28px;
-    height: 28px;
+    width: 38px;
+    height: 38px;
   }
 }
 

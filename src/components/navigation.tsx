@@ -6,6 +6,7 @@ import {
   useState,
   type MouseEvent,
 } from "react";
+import { flushSync } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -184,7 +185,9 @@ export function Navigation({ socials }: { socials: SiteSettings["socials"] }) {
         const settle = { clearProps: "transform,opacity" };
         if (justOpened) {
           gsap.fromTo(
-            content.querySelectorAll(":scope > .mobile-home, :scope > a"),
+            content.querySelectorAll(
+              ":scope > .mobile-home, :scope > a, .mobile-contact",
+            ),
             { x: 32, opacity: 0 },
             {
               x: 0,
@@ -382,7 +385,10 @@ export function Navigation({ socials }: { socials: SiteSettings["socials"] }) {
                   aria-controls="mobile-home-panel"
                   onClick={() => setHomeOpen((current) => !current)}
                 >
-                  <span>Home</span>
+                  <span className="mobile-link-label">
+                    <span className="mobile-link-dot" aria-hidden="true" />
+                    Home
+                  </span>
                   <DownChevron />
                 </button>
                 <div
@@ -418,12 +424,36 @@ export function Navigation({ socials }: { socials: SiteSettings["socials"] }) {
                   aria-current={path === href ? "page" : undefined}
                   onClick={handleNavClick}
                 >
-                  {title}
+                  <span className="mobile-link-label">
+                    <span className="mobile-link-dot" aria-hidden="true" />
+                    {title}
+                  </span>
                   <Arrow diagonal />
                 </Link>
               ))}
-              <div className="mobile-socials">
-                <SocialIcons socials={socials} />
+              <div className="mobile-menu-footer">
+                <a
+                  className="mobile-contact"
+                  href="#contact"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    // Close first (synchronously) so the page's scroll lock
+                    // is gone before scrolling to the footer.
+                    flushSync(() => {
+                      setOpen(false);
+                      setHomeOpen(false);
+                    });
+                    document
+                      .getElementById("contact")
+                      ?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                >
+                  Get in touch
+                  <Arrow diagonal />
+                </a>
+                <div className="mobile-socials">
+                  <SocialIcons socials={socials} />
+                </div>
               </div>
             </div>
           </div>
