@@ -39,12 +39,22 @@ const JOINING_WORDS = new Set([
 ]);
 
 /** Splits a title into [lead, accent]: the last `count` words carry the
-    accent (the last word only for 1–2 word titles), extended backwards so it
-    never starts on a joining word ("AI on Media and Literacy" accents
-    "Media and Literacy", not "and Literacy"). */
+    accent (the last word only for 1–2 word titles; a one-word title is all
+    accent). The accent never starts on a joining word: it reaches back to
+    the word before ("AI on Media and Literacy" accents "Media and
+    Literacy"), or, when that would swallow the whole title, skips forward
+    instead ("Tech for the Community" accents "Community"). */
 export function splitAccent(title: string, count = 2): [string, string] {
   const words = title.trim().split(/\s+/);
-  let start = Math.max(1, words.length - (words.length <= 2 ? 1 : count));
-  while (start > 1 && JOINING_WORDS.has(words[start].toLowerCase())) start--;
+  if (words.length < 2) return ["", words.join(" ")];
+  const isJoining = (index: number) =>
+    JOINING_WORDS.has(words[index].toLowerCase());
+  const first = Math.max(1, words.length - (words.length <= 2 ? 1 : count));
+  let start = first;
+  while (start > 1 && isJoining(start)) start--;
+  if (isJoining(start)) {
+    start = first;
+    while (start < words.length - 1 && isJoining(start)) start++;
+  }
   return [words.slice(0, start).join(" "), words.slice(start).join(" ")];
 }

@@ -189,7 +189,10 @@ button:disabled {
 }
 
 :focus-visible {
-  outline: none;
+  /* Keyboard focus only (mouse and touch never show it): an ink ring that
+     matches the site's outlines instead of the old bright blue. */
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
 }
 
 ::selection {
@@ -1823,6 +1826,11 @@ button:disabled {
   -webkit-tap-highlight-color: transparent;
 }
 
+.initiative-photo-stack:focus-visible:not([data-pointer-focus]) {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 16px;
+}
 
 .initiative-photo-drag {
   position: absolute;
