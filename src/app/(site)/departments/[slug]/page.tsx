@@ -124,7 +124,13 @@ export default async function DepartmentPage({ params }: Props) {
             {[...heads, ...roster].map((member) => (
               <div className="department-member-slide" key={member._id}>
                 <div className="department-member-motion">
-                  <MemberCard member={member} color={dept.color} />
+                  {/* Eager: the slider moves cards in by transform, so lazy
+                      images would only start downloading as they arrive. */}
+                  <MemberCard
+                    member={member}
+                    color={dept.color}
+                    loading="eager"
+                  />
                 </div>
               </div>
             ))}

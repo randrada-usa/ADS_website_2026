@@ -59,17 +59,6 @@ export function Arrow({
     </svg>
   );
 }
-export function Spark({ ...props }: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" {...props}>
-      <path
-        d="M32 2v60M2 32h60M11 11l42 42M11 53l42-42"
-        stroke="currentColor"
-        strokeWidth="4"
-      />
-    </svg>
-  );
-}
 export function LocationIcon() {
   return (
     <svg

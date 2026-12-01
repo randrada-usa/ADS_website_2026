@@ -115,6 +115,28 @@ export function DepartmentMemberScroll({
         refresh();
         windowElement.addEventListener("scroll", render, { passive: true });
         window.addEventListener("resize", refresh);
+        // Photos and fonts can settle after the first measurement (cold
+        // cache), which left later cards hidden until a reload. Re-measure
+        // whenever one of them finishes.
+        let settleFrame = 0;
+        const settle = () => {
+          cancelAnimationFrame(settleFrame);
+          settleFrame = requestAnimationFrame(() => {
+            if (context.conditions?.desktop) ScrollTrigger.refresh();
+            else refresh();
+          });
+        };
+        const pendingImages = Array.from(
+          rail.querySelectorAll<HTMLImageElement>("img"),
+        ).filter((image) => !image.complete);
+        pendingImages.forEach((image) => {
+          image.addEventListener("load", settle);
+          image.addEventListener("error", settle);
+        });
+        let alive = true;
+        document.fonts?.ready.then(() => {
+          if (alive) settle();
+        });
         const distance = () =>
           Math.max(0, rail.scrollWidth - windowElement.clientWidth);
         if (context.conditions.desktop && distance() > 0) {
@@ -145,6 +167,12 @@ export function DepartmentMemberScroll({
           });
         }
         return () => {
+          alive = false;
+          cancelAnimationFrame(settleFrame);
+          pendingImages.forEach((image) => {
+            image.removeEventListener("load", settle);
+            image.removeEventListener("error", settle);
+          });
           windowElement.removeEventListener("scroll", render);
           window.removeEventListener("resize", refresh);
         };

@@ -2,7 +2,7 @@ import Image from "next/image";
 import { PortableText } from "@portabletext/react";
 import type { CSSProperties, ReactNode } from "react";
 import type { Activity, SiteContent } from "@/lib/types";
-import { safeUrl } from "@/lib/utils";
+import { safeUrl, splitAccent } from "@/lib/utils";
 import { ActivityCard, BackButton, Eyebrow, SectionHeading } from "./ui";
 
 /* Deterministic per-activity randomness: seeded from the slug so each page
@@ -67,16 +67,13 @@ function DetailBall({ ball }: { ball: Ball }) {
   );
 }
 
-/** Splits a title so its last two words (or last word for short titles)
-    carry the accent colour. */
+/** Accents the end of a title (see splitAccent). */
 function accented(text: string, accent: string): ReactNode {
-  const words = text.trim().split(/\s+/);
-  const n = words.length <= 2 ? 1 : 2;
-  const lead = words.slice(0, -n).join(" ");
+  const [lead, tail] = splitAccent(text);
   return (
     <>
       {lead && `${lead} `}
-      <span className={accent}>{words.slice(-n).join(" ")}</span>
+      <span className={accent}>{tail}</span>
     </>
   );
 }

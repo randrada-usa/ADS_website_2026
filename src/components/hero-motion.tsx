@@ -26,7 +26,7 @@ export function HeroMotion({ children }: { children: ReactNode }) {
             tilt: 1.5,
             duration: 0.9,
           },
-          // Quiet background drift, coordinated labels, and a closer foreground spark.
+          // Quiet background drift and coordinated labels.
           { selector: ".hero-circle", x: -4, y: -3, tilt: 0, duration: 1.25 },
           {
             selector: ".label-build",
@@ -42,7 +42,6 @@ export function HeroMotion({ children }: { children: ReactNode }) {
             tilt: 0.8,
             duration: 1.15,
           },
-          { selector: ".hero-spark", x: 16, y: 10, tilt: 0, duration: 0.85 },
           { selector: ".hand-arrow", x: 4, y: 3, tilt: 0.5, duration: 1.15 },
           { selector: ".art-caption", x: 3, y: 2, tilt: 0, duration: 1.25 },
         ].map((layer) => {
@@ -100,18 +99,9 @@ export function HeroMotion({ children }: { children: ReactNode }) {
         );
         let settled = false;
         let inView = root.getBoundingClientRect().bottom > 0;
-        const sparkSpin = gsap.to(select(".hero-spark"), {
-          rotation: "+=360",
-          duration: 28,
-          ease: "none",
-          repeat: -1,
-          paused: true,
-        });
         const interactingIconRows = new Set<HTMLElement>();
         const syncAmbient = () => {
           const shouldPlay = settled && inView && !document.hidden;
-          if (shouldPlay) sparkSpin.play();
-          else sparkSpin.pause();
           iconWaves.forEach(({ row, timeline }) => {
             if (shouldPlay && !interactingIconRows.has(row)) timeline.play();
             else timeline.pause();
@@ -169,27 +159,6 @@ export function HeroMotion({ children }: { children: ReactNode }) {
               rotation: "-=55",
               opacity: 0,
               ease: "back.out(1.8)",
-              transformOrigin: "50% 50%",
-            },
-            0.55,
-          )
-          .from(
-            select(".hero-spark"),
-            {
-              scale: 0,
-              opacity: 0,
-              duration: 0.75,
-              ease: "back.out(2)",
-              transformOrigin: "50% 50%",
-            },
-            0.62,
-          )
-          .from(
-            select(".hero-spark"),
-            {
-              rotation: "-=900",
-              duration: 1.5,
-              ease: "power4.out",
               transformOrigin: "50% 50%",
             },
             0.55,
@@ -265,11 +234,7 @@ export function HeroMotion({ children }: { children: ReactNode }) {
               ...layer,
               xTo: gsap.quickTo(layer.element, "x", options),
               yTo: gsap.quickTo(layer.element, "y", options),
-              // The spark's rotation belongs to its continuous spin.
-              tiltTo:
-                layer.selector === ".hero-spark"
-                  ? null
-                  : gsap.quickTo(layer.element, "rotation", options),
+              tiltTo: gsap.quickTo(layer.element, "rotation", options),
             };
           });
           const move = (event: PointerEvent) => {

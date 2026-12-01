@@ -1,8 +1,16 @@
 "use client";
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+} from "react";
+import { flushSync } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { gsap } from "gsap";
 import { Arrow } from "./icons";
 import { SocialIcons } from "./social-icons";
 import type { SiteSettings } from "@/lib/types";
@@ -48,6 +56,19 @@ export function Navigation({ socials }: { socials: SiteSettings["socials"] }) {
     null,
   );
   const navRef = useRef<HTMLElement>(null);
+  const menuContentRef = useRef<HTMLDivElement>(null);
+  const wasOpen = useRef(false);
+  const wasHomeOpen = useRef(false);
+  // The full-screen menu starts exactly at the bar's bottom edge, which moves
+  // by the colour stripe's height once the page has scrolled.
+  const syncMenuTop = () => {
+    const nav = navRef.current;
+    // The panel tucks under the bar (CSS), so the bar's outline paints on top.
+    nav?.parentElement?.style.setProperty(
+      "--menu-top",
+      `${Math.round(nav.getBoundingClientRect().bottom)}px`,
+    );
+  };
   const scrollPageToTop = () => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   };
@@ -94,7 +115,7 @@ export function Navigation({ socials }: { socials: SiteSettings["socials"] }) {
     const scrollPosition = window.scrollY;
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        const focusTarget = homeOpen ? "desktop-home-toggle" : "menu-toggle";
+        const focusTarget = open ? "menu-toggle" : "desktop-home-toggle";
         setOpen(false);
         setHomeOpen(false);
         document.getElementById(focusTarget)?.focus();
@@ -125,6 +146,7 @@ export function Navigation({ socials }: { socials: SiteSettings["socials"] }) {
       }
     };
 
+    window.addEventListener("resize", syncMenuTop);
     window.addEventListener("keydown", closeOnEscape);
     document.addEventListener("pointerdown", closeOnOutsidePress, true);
     document.addEventListener("focusin", closeOnOutsideFocus);
@@ -137,6 +159,7 @@ export function Navigation({ socials }: { socials: SiteSettings["socials"] }) {
     });
 
     return () => {
+      window.removeEventListener("resize", syncMenuTop);
       window.removeEventListener("keydown", closeOnEscape);
       document.removeEventListener("pointerdown", closeOnOutsidePress, true);
       document.removeEventListener("focusin", closeOnOutsideFocus);
@@ -144,6 +167,69 @@ export function Navigation({ socials }: { socials: SiteSettings["socials"] }) {
       window.removeEventListener("wheel", closeOnOutsideScrollIntent);
       window.removeEventListener("touchmove", closeOnOutsideScrollIntent);
     };
+  }, [open, homeOpen]);
+
+  // Sidebar menu motion: CSS slides the panel in; GSAP staggers the rows in
+  // when the menu opens and the Home sections in when they drop down.
+  useLayoutEffect(() => {
+    const justOpened = open && !wasOpen.current;
+    const homeJustOpened = open && homeOpen && !wasHomeOpen.current;
+    wasOpen.current = open;
+    wasHomeOpen.current = open && homeOpen;
+    const content = menuContentRef.current;
+    if (!content || (!justOpened && !homeJustOpened)) return;
+    const media = gsap.matchMedia();
+    media.add(
+      "(prefers-reduced-motion: no-preference) and (max-width: 850px)",
+      () => {
+        const settle = { clearProps: "transform,opacity" };
+        if (justOpened) {
+          gsap.fromTo(
+            content.querySelectorAll(
+              ":scope > .mobile-home, :scope > a, .mobile-contact",
+            ),
+            { x: 32, opacity: 0 },
+            {
+              x: 0,
+              opacity: 1,
+              duration: 0.55,
+              ease: "power3.out",
+              stagger: 0.06,
+              delay: 0.14,
+              ...settle,
+            },
+          );
+          gsap.fromTo(
+            content.querySelectorAll(".mobile-socials .social-icon"),
+            { scale: 0.6, opacity: 0 },
+            {
+              scale: 1,
+              opacity: 1,
+              duration: 0.45,
+              ease: "back.out(1.7)",
+              stagger: 0.05,
+              delay: 0.42,
+              ...settle,
+            },
+          );
+        }
+        if (homeJustOpened)
+          gsap.fromTo(
+            content.querySelectorAll(".mobile-home-list a"),
+            { x: 24, opacity: 0 },
+            {
+              x: 0,
+              opacity: 1,
+              duration: 0.4,
+              ease: "power3.out",
+              stagger: 0.035,
+              delay: 0.05,
+              ...settle,
+            },
+          );
+      },
+    );
+    return () => media.revert();
   }, [open, homeOpen]);
 
   const handleNavClick = () => {
@@ -271,6 +357,7 @@ export function Navigation({ socials }: { socials: SiteSettings["socials"] }) {
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => {
+              syncMenuTop();
               setOpen((current) => !current);
               setHomeOpen(false);
             }}
@@ -289,7 +376,7 @@ export function Navigation({ socials }: { socials: SiteSettings["socials"] }) {
           inert={!open}
         >
           <div className="mobile-menu-clip">
-            <div className="mobile-menu-content">
+            <div ref={menuContentRef} className="mobile-menu-content">
               <div className={`mobile-home${homeOpen ? " is-open" : ""}`}>
                 <button
                   className={`mobile-home-trigger${path === "/" ? " active" : ""}`}
@@ -298,7 +385,10 @@ export function Navigation({ socials }: { socials: SiteSettings["socials"] }) {
                   aria-controls="mobile-home-panel"
                   onClick={() => setHomeOpen((current) => !current)}
                 >
-                  <span>Home</span>
+                  <span className="mobile-link-label">
+                    <span className="mobile-link-dot" aria-hidden="true" />
+                    Home
+                  </span>
                   <DownChevron />
                 </button>
                 <div
@@ -334,12 +424,36 @@ export function Navigation({ socials }: { socials: SiteSettings["socials"] }) {
                   aria-current={path === href ? "page" : undefined}
                   onClick={handleNavClick}
                 >
-                  {title}
+                  <span className="mobile-link-label">
+                    <span className="mobile-link-dot" aria-hidden="true" />
+                    {title}
+                  </span>
                   <Arrow diagonal />
                 </Link>
               ))}
-              <div className="mobile-socials">
-                <SocialIcons socials={socials} />
+              <div className="mobile-menu-footer">
+                <a
+                  className="mobile-contact"
+                  href="#contact"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    // Close first (synchronously) so the page's scroll lock
+                    // is gone before scrolling to the footer.
+                    flushSync(() => {
+                      setOpen(false);
+                      setHomeOpen(false);
+                    });
+                    document
+                      .getElementById("contact")
+                      ?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                >
+                  Get in touch
+                  <Arrow diagonal />
+                </a>
+                <div className="mobile-socials">
+                  <SocialIcons socials={socials} />
+                </div>
               </div>
             </div>
           </div>

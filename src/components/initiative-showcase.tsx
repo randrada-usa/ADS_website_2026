@@ -12,9 +12,8 @@ import {
   type PointerEvent,
   type KeyboardEvent,
 } from "react";
-import { Spark } from "./icons";
 import { ButtonLink } from "./ui";
-import { activityHref } from "@/lib/utils";
+import { activityHref, splitAccent } from "@/lib/utils";
 import {
   flatPose,
   liftedPose,
@@ -58,12 +57,11 @@ function updatePhotoClip(stack: HTMLDivElement) {
 }
 
 function SplitTitle({ title }: { title: string }) {
-  const words = title.split(" ");
-  const splitAt = Math.max(1, words.length - 2);
+  const [lead, accent] = splitAccent(title);
   return (
     <>
-      {words.slice(0, splitAt).join(" ")}{" "}
-      <span className="heading-accent heading-accent--teal">{words.slice(splitAt).join(" ")}</span>
+      {lead && `${lead} `}
+      <span className="heading-accent heading-accent--teal">{accent}</span>
     </>
   );
 }
@@ -482,7 +480,6 @@ export function InitiativeShowcase({ activities }: { activities: Activity[] }) {
                     />
                   ) : (
                     <div className="image-placeholder">
-                      <Spark />
                       <span>Photo coming soon</span>
                     </div>
                   )}

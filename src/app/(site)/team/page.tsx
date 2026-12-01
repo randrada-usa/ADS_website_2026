@@ -45,7 +45,6 @@ export default async function TeamPage() {
           <div className="team-page-bg-intro" aria-hidden="true">
             <span className="team-intro-circle-right" />
             <span className="team-intro-satellite-teal" />
-            <span className="team-intro-satellite-coral" />
             <span className="team-intro-circle-left" />
           </div>
         }
