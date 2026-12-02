@@ -8,7 +8,7 @@ import {
   MemberCard,
   SectionHeading,
 } from "@/components/ui";
-import { Arrow } from "@/components/icons";
+import { Arrow, Spark } from "@/components/icons";
 import { PartnersMarquee } from "@/components/partners-marquee";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { InitiativeShowcase } from "@/components/initiative-showcase";
@@ -139,6 +139,7 @@ export default async function Home() {
             </div>
           </div>
           <span className="hero-circle teal-circle" />
+          <Spark className="hero-spark" />
           <span className="floating-label label-build">
             &lt; let’s build /&gt;
           </span>
