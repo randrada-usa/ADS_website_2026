@@ -1306,6 +1306,16 @@ button:disabled {
   z-index: 0;
 }
 
+.hero-spark {
+  position: absolute;
+  width: 74px;
+  color: var(--yellow);
+  bottom: 64px;
+  left: 22px;
+  z-index: 3;
+  transform: rotate(10deg);
+}
+
 .floating-label {
   position: absolute;
   border: 1.5px solid var(--ink);
@@ -5012,6 +5022,12 @@ a.footer-contact-row:hover {
     height: 85px;
   }
 
+  .hero-spark {
+    bottom: 30px;
+    left: -15px;
+    width: 61px;
+  }
+
   .hand-arrow {
     bottom: -25px;
     right: 110px;
@@ -5572,6 +5588,10 @@ a.footer-contact-row:hover {
   .teal-circle {
     width: 130px;
     height: 130px;
+  }
+
+  .hero-spark {
+    width: 88px;
   }
 
   .floating-label {
