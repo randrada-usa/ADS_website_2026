@@ -7784,3 +7784,74 @@ a.social-icon:active {
     scale: 0.94;
   }
 }
+
+/* ==========================================================================
+   Button feedback, matching the back button: a quick lift with a deeper
+   shadow on hover (pointer devices only, so taps don't leave it stuck) and a
+   press-in with a flattened shadow while held.
+   ========================================================================== */
+.button,
+.filter-chip,
+.department-member-controls button,
+.journey-flip-toggle {
+  transition:
+    transform 0.15s ease,
+    translate 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.button svg {
+  transition: transform 0.15s ease;
+}
+
+@media (hover: hover) {
+  /* .button already lifts on hover; its arrow now leans the way it points. */
+  .button:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  .filter-chip:hover,
+  .department-member-controls button:not(:disabled):hover,
+  .journey-flip-toggle:hover {
+    translate: -1px -2px;
+  }
+
+  .department-member-controls button:not(:disabled):hover {
+    box-shadow: 4px 5px 0 var(--ink);
+  }
+
+  .filter-chip:hover {
+    box-shadow: 3px 4px 0 var(--ink);
+  }
+}
+
+.button:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.button:active svg {
+  transform: none;
+}
+
+.filter-chip:active,
+.department-member-controls button:not(:disabled):active,
+.journey-flip-toggle:active {
+  translate: 1px 1px;
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+/* FAQ: the toggle presses in while its question is held. */
+.faq-toggle {
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.faq-question:active .faq-toggle {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #111;
+}
