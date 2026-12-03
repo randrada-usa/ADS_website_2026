@@ -11,7 +11,7 @@ interface JourneyMilestone {
   side: "left" | "right";
   content: ReactNode;
   /** File under /public. Without it the holder shows a placeholder. */
-  photo?: { src: string; alt: string };
+  photo?: { src: string; alt: string; fit?: "contain" };
 }
 
 const MILESTONES: JourneyMilestone[] = [
@@ -43,31 +43,32 @@ const MILESTONES: JourneyMilestone[] = [
     ),
   },
   {
-    id: "rebranding",
-    year: "2023",
-    category: "The Rebranding",
+    id: "excellence",
+    year: "2024",
+    category: "Award-Winning Excellence",
     color: "yellow",
     side: "left",
+    content: (
+      <>
+        Achieved a major milestone by winning the{" "}
+        <strong>Best Augustinian Passion Project in Academic Excellence</strong> for the cybersecurity
+        awareness project <em>“Unveiling the Dark Web and its Cyber Crime Mysteries”</em>.
+      </>
+    ),
+  },
+  {
+    id: "rebranding",
+    year: "2025",
+    category: "The Rebranding",
+    color: "orange",
+    side: "right",
+    photo: { src: "/brand/ads.svg", alt: "ADS logo", fit: "contain" },
     content: (
       <>
         Following organizational changes within the global Google Developer community, the
         organization officially rebranded as <strong>ADS</strong>, continuing its commitment to
         empowering students guided by Augustinian values:{" "}
         <strong>Caritas, Unitas, and Veritas</strong>.
-      </>
-    ),
-  },
-  {
-    id: "excellence",
-    year: "2025",
-    category: "Award-Winning Excellence",
-    color: "orange",
-    side: "right",
-    content: (
-      <>
-        Achieved a major milestone by winning the{" "}
-        <strong>Best Augustinian Passion Project in Academic Excellence</strong> for the cybersecurity
-        awareness project <em>“Unveiling the Dark Web and its Cyber Crime Mysteries”</em>.
       </>
     ),
   },
@@ -90,7 +91,7 @@ const MILESTONES: JourneyMilestone[] = [
 
 function JourneyPhotoMedia({ photo }: { photo?: JourneyMilestone["photo"] }) {
   return (
-    <div className="journey-photo-media">
+    <div className={`journey-photo-media${photo?.fit ? " journey-photo-media-logo" : ""}`}>
       {photo ? (
         <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 850px) 80vw, 260px" />
       ) : (
