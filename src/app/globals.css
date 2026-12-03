@@ -7524,3 +7524,263 @@ a.social-icon:active {
       scale(calc(1 - 0.06 * var(--rest)));
   }
 }
+
+/* ==========================================================================
+   Events ("Where ideas come alive.") pop-in, plays once (PopIn)
+   The heading rises in line by line and its button pops; each event card
+   springs up from a slight tilt, then its label, photo and summary follow.
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .events-home-section[data-pop-ready] .section-heading>div>*,
+  .events-home-section[data-pop-ready] .section-heading>.button,
+  .events-home-section[data-pop-ready] .event-feature-card,
+  .events-home-section[data-pop-ready] .event-feature-card>h3,
+  .events-home-section[data-pop-ready] .event-feature-card>p,
+  .events-home-section[data-pop-ready] .responsive-section-action {
+    --pop-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --pop-soft: cubic-bezier(0.22, 1, 0.36, 1);
+    transition:
+      opacity 450ms ease var(--pop-at, 0ms),
+      translate 800ms var(--pop-soft) var(--pop-at, 0ms),
+      scale 650ms var(--pop-ease) var(--pop-at, 0ms),
+      rotate 800ms var(--pop-soft) var(--pop-at, 0ms),
+      /* Keep the elements' own hover transitions. */
+      transform 200ms ease,
+      box-shadow 200ms ease,
+      background-color 200ms ease;
+  }
+
+  /* Heading: title, then description, then the button pops. */
+  .events-home-section[data-pop-ready] .section-heading>div>* {
+    --pop-at: var(--pop-delay, 0ms);
+  }
+
+  .events-home-section[data-pop-ready] .section-heading>div>p {
+    --pop-at: calc(var(--pop-delay, 0ms) + 110ms);
+  }
+
+  .events-home-section[data-pop-ready] .section-heading>.button {
+    --pop-at: calc(var(--pop-delay, 0ms) + 220ms);
+  }
+
+  .events-home-section[data-pop-ready] .section-heading:not([data-pop-in])>div>* {
+    opacity: 0;
+    translate: 0 22px;
+  }
+
+  .events-home-section[data-pop-ready] .section-heading:not([data-pop-in])>.button,
+  .events-home-section[data-pop-ready] .responsive-section-action:not([data-pop-in]) {
+    opacity: 0;
+    scale: 0.8;
+  }
+
+  /* Cards spring up from a slight tilt (alternating), overshoot and settle. */
+  .events-home-section[data-pop-ready] .event-feature-card {
+    --pop-at: var(--pop-delay, 0ms);
+    --pop-tilt: -4deg;
+  }
+
+  .events-home-section[data-pop-ready] .event-feature-card:nth-child(even) {
+    --pop-tilt: 4deg;
+  }
+
+  .events-home-section[data-pop-ready] .event-feature-card:not([data-pop-in]) {
+    opacity: 0;
+    translate: 0 36px;
+    scale: 0.86;
+    rotate: var(--pop-tilt);
+  }
+
+  /* Inside each card: the label and photo spring in together as one piece,
+     then the text rises. */
+  .events-home-section[data-pop-ready] .event-feature-card>h3 {
+    --pop-at: calc(var(--pop-delay, 0ms) + 120ms);
+    transition: scale 700ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--pop-at);
+  }
+
+  .events-home-section[data-pop-ready] .event-feature-card:not([data-pop-in])>h3 {
+    scale: 0.88;
+  }
+
+  .events-home-section[data-pop-ready] .event-feature-photo {
+    transition:
+      transform 260ms ease,
+      box-shadow 260ms ease,
+      scale 700ms var(--pop-ease, cubic-bezier(0.34, 1.56, 0.64, 1)) calc(var(--pop-delay, 0ms) + 120ms);
+  }
+
+  .events-home-section[data-pop-ready] .event-feature-card:not([data-pop-in]) .event-feature-photo {
+    scale: 0.88;
+  }
+
+  .events-home-section[data-pop-ready] .event-feature-card>p {
+    --pop-at: calc(var(--pop-delay, 0ms) + 300ms);
+  }
+
+  .events-home-section[data-pop-ready] .event-feature-card:not([data-pop-in])>p {
+    opacity: 0;
+    translate: 0 14px;
+  }
+
+  .events-home-section[data-pop-ready] .responsive-section-action {
+    --pop-at: var(--pop-delay, 0ms);
+  }
+}
+
+/* ==========================================================================
+   Homepage About and Departments pop-ins, play once (PopIn)
+   Same spring as the events section: frames and cards spring up from a
+   slight tilt and settle, then the pieces inside follow one by one; text
+   rises in line by line and buttons pop.
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  :is(#about-home, #departments)[data-pop-ready] :is(
+    .photo-frame, .about-photo, .photo-sticker,
+    .about-copy > *,
+    .center-heading > *,
+    .department-card, .department-card-badge, .department-card h3, .department-card-body
+  ) {
+    --pop-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --pop-soft: cubic-bezier(0.22, 1, 0.36, 1);
+    transition:
+      opacity 450ms ease var(--pop-at, 0ms),
+      translate 800ms var(--pop-soft) var(--pop-at, 0ms),
+      scale 650ms var(--pop-spring) var(--pop-at, 0ms),
+      rotate 800ms var(--pop-soft) var(--pop-at, 0ms),
+      /* Keep the elements' own hover transitions. */
+      transform 220ms ease,
+      box-shadow 220ms ease,
+      background-color 220ms ease,
+      color 220ms ease;
+  }
+
+  /* About: the photo frame springs in, the photo settles inside it, then
+     the sticker pops on. The copy rises line by line; the button pops. */
+  #about-home[data-pop-ready] .photo-frame {
+    --pop-at: var(--pop-delay, 0ms);
+  }
+
+  #about-home[data-pop-ready] .about-image-wrap:not([data-pop-in]) .photo-frame {
+    opacity: 0;
+    translate: 0 36px;
+    scale: 0.86;
+    rotate: -4deg;
+  }
+
+  #about-home[data-pop-ready] .about-photo {
+    --pop-at: calc(var(--pop-delay, 0ms) + 120ms);
+  }
+
+  #about-home[data-pop-ready] .about-image-wrap:not([data-pop-in]) .about-photo {
+    scale: 0.9;
+  }
+
+  #about-home[data-pop-ready] .photo-sticker {
+    --pop-at: calc(var(--pop-delay, 0ms) + 320ms);
+  }
+
+  #about-home[data-pop-ready] .about-image-wrap:not([data-pop-in]) .photo-sticker {
+    opacity: 0;
+    scale: 0.5;
+  }
+
+  #about-home[data-pop-ready] .about-copy>* {
+    --pop-at: var(--pop-delay, 0ms);
+  }
+
+  #about-home[data-pop-ready] .about-copy>:nth-child(2) {
+    --pop-at: calc(var(--pop-delay, 0ms) + 110ms);
+  }
+
+  #about-home[data-pop-ready] .about-copy>:nth-child(3) {
+    --pop-at: calc(var(--pop-delay, 0ms) + 200ms);
+  }
+
+  #about-home[data-pop-ready] .about-copy>:nth-child(4) {
+    --pop-at: calc(var(--pop-delay, 0ms) + 290ms);
+  }
+
+  #about-home[data-pop-ready] .about-copy:not([data-pop-in])>:not(.button) {
+    opacity: 0;
+    translate: 0 22px;
+  }
+
+  #about-home[data-pop-ready] .about-copy:not([data-pop-in])>.button {
+    opacity: 0;
+    scale: 0.8;
+  }
+
+  /* Departments: the heading rises; each card springs up from a tilt
+     (alternating), then its badge pops and its name and text rise. */
+  #departments[data-pop-ready] .center-heading>* {
+    --pop-at: var(--pop-delay, 0ms);
+  }
+
+  #departments[data-pop-ready] .center-heading>:nth-child(2) {
+    --pop-at: calc(var(--pop-delay, 0ms) + 110ms);
+  }
+
+  #departments[data-pop-ready] .center-heading:not([data-pop-in])>* {
+    opacity: 0;
+    translate: 0 22px;
+  }
+
+  #departments[data-pop-ready] .department-card {
+    --pop-at: var(--pop-delay, 0ms);
+    --pop-tilt: -4deg;
+  }
+
+  #departments[data-pop-ready] .department-card:nth-child(even) {
+    --pop-tilt: 4deg;
+  }
+
+  #departments[data-pop-ready] .department-card:not([data-pop-in]) {
+    opacity: 0;
+    translate: 0 36px;
+    scale: 0.86;
+    rotate: var(--pop-tilt);
+  }
+
+  #departments[data-pop-ready] .department-card-badge {
+    --pop-at: calc(var(--pop-delay, 0ms) + 180ms);
+  }
+
+  #departments[data-pop-ready] .department-card:not([data-pop-in]) .department-card-badge {
+    opacity: 0;
+    scale: 0.5;
+  }
+
+  #departments[data-pop-ready] .department-card h3 {
+    --pop-at: calc(var(--pop-delay, 0ms) + 240ms);
+  }
+
+  #departments[data-pop-ready] .department-card-body {
+    --pop-at: calc(var(--pop-delay, 0ms) + 300ms);
+  }
+
+  #departments[data-pop-ready] .department-card:not([data-pop-in]) :is(h3, .department-card-body) {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+/* ==========================================================================
+   FAQ pop-in, plays once (PopIn): the heading lines, then each question,
+   pop in from top to bottom.
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  #faq[data-pop-ready] :is(.faq-heading>*, .faq-item) {
+    transition:
+      opacity 400ms ease var(--pop-delay, 0ms),
+      translate 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--pop-delay, 0ms),
+      scale 600ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--pop-delay, 0ms),
+      box-shadow 220ms ease,
+      background-color 220ms ease;
+  }
+
+  #faq[data-pop-ready] :is(.faq-heading>*, .faq-item):not([data-pop-in]) {
+    opacity: 0;
+    translate: 0 18px;
+    scale: 0.94;
+  }
+}

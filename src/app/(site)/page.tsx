@@ -13,6 +13,7 @@ import { PartnersMarquee } from "@/components/partners-marquee";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { InitiativeShowcase } from "@/components/initiative-showcase";
 import { OurJourney } from "@/components/our-journey";
+import { PopIn } from "@/components/pop-in";
 import { HeroMotion } from "@/components/hero-motion";
 import { InitiativeEntrance } from "@/components/initiative-entrance";
 import { ExecutiveEntrance } from "@/components/executive-entrance";
@@ -161,6 +162,7 @@ export default async function Home() {
         </div>
       </HeroMotion>
       <section id="about-home" className="section container about-preview">
+        <PopIn section="about-home" targets=".about-image-wrap, .about-copy" />
         <div className="about-background-design" aria-hidden="true">
           <span className="about-bg-circle about-bg-circle-upper-left" />
           <span className="about-bg-circle about-bg-circle-upper-right" />
@@ -232,6 +234,10 @@ export default async function Home() {
           <span className="events-circle events-circle-bottom-middle" />
         </div>
         <div className="section-boundary-label" />
+        <PopIn
+          section="events-home"
+          targets=".section-heading, .event-feature-card, .responsive-section-action"
+        />
         <SectionHeading
           title="Where ideas come alive."
           description="Upcoming experiences and moments worth looking back on."
@@ -329,6 +335,11 @@ export default async function Home() {
           <span className="department-circle-top-left" />
         </div>
         <div className="section-boundary-label" />
+        <PopIn
+          section="departments"
+          targets=".center-heading, .department-card"
+          together=".departments-grid"
+        />
         <div className="container">
           <div className="center-heading">
             <h2>
@@ -349,6 +360,7 @@ export default async function Home() {
         </div>
       </section>
       <section id="faq" className="section container faq-section">
+        <PopIn section="faq" targets=".faq-heading > *, .faq-item" stagger={90} />
         <div className="faq-background-circles" aria-hidden="true">
           <span className="faq-circle faq-circle-left" />
           <span className="faq-circle faq-circle-upper-right" />

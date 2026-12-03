@@ -22,6 +22,92 @@ const targetsSelector = [
   ".department-links > *",
 ].join(", ");
 
+// Same feel as the homepage events pop: cubic-bezier(0.34, 1.56, 0.64, 1).
+const SPRING = "back.out(1.6)";
+
+// The pieces inside a popped element that follow it in, in order.
+type PieceKind = "pop" | "rise";
+const INNER_PIECES: [container: string, pieces: string, kind: PieceKind][] = [
+  [".about-statement-cards > article", ".statement-tab", "pop"],
+  [".about-statement-cards > article", ".statement-copy", "rise"],
+  [".story-art", ":scope > span", "pop"],
+  [".story-art", ":scope > p", "rise"],
+];
+
+function springPop(
+  element: HTMLElement,
+  {
+    rotation,
+    x,
+    y,
+    compact,
+    emblem,
+    order,
+    columns,
+  }: {
+    rotation: number;
+    x: number;
+    y: number;
+    compact: boolean;
+    emblem: boolean;
+    order: number;
+    columns: number;
+  },
+) {
+  gsap.set(element, { transition: "none" }); // see the note below
+  // Cards side by side follow one another; stacked ones play on arrival.
+  const delay = columns > 1 ? (order % columns) * 0.13 : 0;
+  const tilt = emblem ? -12 : order % 2 ? 4 : -4;
+  const timeline = gsap.timeline({
+    paused: true,
+    delay,
+    onComplete: () => {
+      gsap.set([element, ...inner.map(([piece]) => piece)], {
+        clearProps: emblem
+          ? "opacity,transform,transition,animation"
+          : "opacity,transform,transition",
+      });
+    },
+  });
+  timeline
+    .fromTo(
+      element,
+      { x, y: y + (compact ? 28 : 36), scale: emblem ? 0.72 : 0.86, rotation: rotation + tilt },
+      { x, y, scale: 1, rotation, duration: 0.85, ease: SPRING },
+      0,
+    )
+    .fromTo(element, { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power1.out" }, 0);
+
+  const inner: [HTMLElement, PieceKind][] = [];
+  for (const [container, pieces, kind] of INNER_PIECES)
+    if (element.matches(container))
+      element
+        .querySelectorAll<HTMLElement>(pieces)
+        .forEach((piece) => inner.push([piece, kind]));
+  // CSS hover transitions on transform would trail every frame GSAP writes
+  // and make the pop feel laggy: off while it plays, back on afterwards.
+  gsap.set([element, ...inner.map(([piece]) => piece)], { transition: "none" });
+  inner.forEach(([piece, kind], index) => {
+    const at = 0.14 + index * 0.08;
+    const pieceRotation = Number(gsap.getProperty(piece, "rotation"));
+    if (kind === "pop")
+      timeline.fromTo(
+        piece,
+        { opacity: 0, scale: 0.65, rotation: pieceRotation },
+        { opacity: 1, scale: 1, rotation: pieceRotation, duration: 0.65, ease: SPRING },
+        at,
+      );
+    else
+      timeline.fromTo(
+        piece,
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" },
+        at,
+      );
+  });
+  return timeline;
+}
+
 export function PageEntrance() {
   const markerRef = useRef<HTMLSpanElement>(null);
 
@@ -34,7 +120,7 @@ export function PageEntrance() {
       "(prefers-reduced-motion: no-preference)",
       () => {
         const context = gsap.context(() => {}, root);
-        const animations = new Map<HTMLElement, gsap.core.Tween>();
+        const animations = new Map<HTMLElement, gsap.core.Animation>();
         let ready = false;
         const observer = new IntersectionObserver(
           (entries) => {
@@ -89,6 +175,33 @@ export function PageEntrance() {
               const rotation = Number(gsap.getProperty(element, "rotation"));
               const x = Number(gsap.getProperty(element, "x"));
               const y = Number(gsap.getProperty(element, "y"));
+              // About's statement cards and story art, and the Initiatives
+              // cards, use the springier pop shared with the homepage events:
+              // spring up from a tilt and settle. Inside pieces follow only
+              // where INNER_PIECES lists them (not on the Initiatives cards,
+              // which arrive whole).
+              if (
+                element.matches(
+                  ".about-statement-cards > article, .story-art, .activity-grid > .activity-card",
+                )
+              ) {
+                animations.set(
+                  element,
+                  springPop(element, {
+                    rotation,
+                    x,
+                    y,
+                    compact,
+                    emblem,
+                    order: siblings
+                      .filter((sibling) => sibling.matches(element.tagName))
+                      .indexOf(element),
+                    columns,
+                  }),
+                );
+                if (ready) observer.observe(element);
+                return;
+              }
               const tween = gsap.fromTo(
                 element,
                 {

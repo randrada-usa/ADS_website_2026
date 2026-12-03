@@ -57,7 +57,11 @@ export function AmbientMotion() {
 
     const elements = Array.from(
       document.querySelectorAll<HTMLElement>(revealSelectors.join(", "))
-    ).filter((element) => !element.closest("#team-home, [data-page-entrance]"));
+    ).filter(
+      // These sections run their own entrances.
+      (element) =>
+        !element.closest("#team-home, #events-home, #about-home, #departments, #faq, [data-page-entrance]"),
+    );
 
     elements.forEach((el) => {
       if (!el.hasAttribute("data-reveal")) {
@@ -67,7 +71,7 @@ export function AmbientMotion() {
 
     const departmentGrids = Array.from(
       document.querySelectorAll<HTMLElement>(".departments-grid")
-    );
+    ).filter((grid) => !grid.closest("#departments")); // runs its own pop-in
 
     departmentGrids.forEach((grid) => {
       Array.from(grid.children).forEach((card) => {
