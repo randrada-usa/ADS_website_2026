@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { JourneyFlipCard } from "./journey-flip-card";
+import { JourneyReveal } from "./journey-reveal";
 
 interface JourneyMilestone {
   id: string;
@@ -102,6 +103,7 @@ function JourneyPhotoMedia({ photo }: { photo?: JourneyMilestone["photo"] }) {
 export function OurJourney() {
   return (
     <section className="journey-section" id="our-journey" aria-label="Our Journey">
+      <JourneyReveal />
       <div className="journey-background-circles" aria-hidden="true">
         <span className="journey-circle journey-circle-blue" />
         <span className="journey-circle journey-circle-warm" />

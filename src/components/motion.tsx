@@ -45,7 +45,6 @@ export function AmbientMotion() {
       ".about-copy",
       ".values-cards > article",
       ".journey-header",
-      ".journey-item",
       ".section-heading",
       ".events-home-grid > *",
       ".team-grid > *",

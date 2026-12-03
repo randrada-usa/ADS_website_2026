@@ -7449,3 +7449,78 @@ a.social-icon:active {
     width: 132px;
   }
 }
+
+/* ==========================================================================
+   Our Journey entrance
+   Follows the scroll on the way down, never back: a "pen" low in the
+   viewport draws the timeline line as you scroll, and as it reaches each
+   year badge the badge pops, the connector reaches out, the card glides in
+   from its side and the photo drifts in from the other, settling its tilt.
+   JourneyReveal sets each piece's progress (0 to 1) as a custom property
+   and only ever raises it, so nothing plays out when scrolling back up.
+   ========================================================================== */
+.journey-item {
+  /* Cards come from their own side, photos from the opposite side. */
+  --journey-card-from: -56px;
+  --journey-card-tilt: -2.5deg;
+  --journey-photo-from: 56px;
+  --journey-photo-tilt: 7deg;
+}
+
+.journey-item-right {
+  --journey-card-from: 56px;
+  --journey-card-tilt: 2.5deg;
+  --journey-photo-from: -56px;
+  --journey-photo-tilt: -7deg;
+}
+
+/* Stacked layout: every card sits right of the line, so all come from the
+   right, a little closer. */
+@media (max-width: 850px) {
+  .journey-item,
+  .journey-item-right {
+    --journey-card-from: 36px;
+    --journey-card-tilt: 1.5deg;
+    --journey-photo-from: 36px;
+    --journey-photo-tilt: 5deg;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .journey-section.is-animated .journey-item::after {
+    transform-origin: 50% 0;
+    scale: 1 var(--journey-line, 0);
+  }
+
+  .journey-section.is-animated .journey-year-badge {
+    opacity: var(--journey-badge-opacity, 0);
+    scale: calc(0.55 + 0.45 * var(--journey-badge, 0));
+  }
+
+  .journey-section.is-animated .journey-connector {
+    scale: var(--journey-connector, 0) 1;
+  }
+
+  .journey-section.is-animated .journey-item-left .journey-connector {
+    transform-origin: 100% 50%;
+  }
+
+  .journey-section.is-animated .journey-item-right .journey-connector {
+    transform-origin: 0 50%;
+  }
+
+  .journey-section.is-animated .journey-flip {
+    --rest: calc(1 - var(--journey-card, 0));
+    opacity: var(--journey-card-opacity, 0);
+    transform: translateX(calc(var(--rest) * var(--journey-card-from)))
+      rotate(calc(var(--rest) * var(--journey-card-tilt)));
+  }
+
+  .journey-section.is-animated .journey-photo-slot .journey-photo {
+    --rest: calc(1 - var(--journey-photo, 0));
+    opacity: var(--journey-photo-opacity, 0);
+    transform: translate(calc(var(--rest) * var(--journey-photo-from)), calc(var(--rest) * 18px))
+      rotate(calc(var(--rest) * var(--journey-photo-tilt)))
+      scale(calc(1 - 0.06 * var(--rest)));
+  }
+}
