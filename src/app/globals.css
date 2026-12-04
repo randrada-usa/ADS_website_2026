@@ -7863,8 +7863,8 @@ a.social-icon:active {
 }
 
 /* ==========================================================================
-   Back to top: one button in the lower-right corner, shown on long pages
-   once the reader scrolls back up (see components/back-to-top.tsx).
+   Back to top: one button in the lower-right corner, shown on the home page
+   once the reader reaches the FAQ (see components/back-to-top.tsx).
    ========================================================================== */
 .back-to-top {
   position: fixed;
