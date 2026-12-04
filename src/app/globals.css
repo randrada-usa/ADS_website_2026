@@ -7861,3 +7861,75 @@ a.social-icon:active {
   transform: translateY(1px);
   box-shadow: 0 1px 0 #111;
 }
+
+/* ==========================================================================
+   Back to top: one button in the lower-right corner, shown on the home page
+   once the reader reaches the FAQ (see components/back-to-top.tsx).
+   ========================================================================== */
+.back-to-top {
+  position: fixed;
+  right: clamp(16px, 3vw, 32px);
+  bottom: calc(clamp(16px, 3vw, 32px) + env(safe-area-inset-bottom));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: 7px;
+  box-shadow: 3px 3px 0 var(--ink);
+  color: white;
+  background: var(--blue);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0s linear 0.2s,
+    translate 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.back-to-top[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.back-to-top svg {
+  width: 18px;
+  height: 18px;
+  rotate: -90deg;
+}
+
+@media (hover: hover) {
+  .back-to-top:hover {
+    translate: -1px -2px;
+    box-shadow: 4px 5px 0 var(--ink);
+    background: #315887;
+  }
+}
+
+.back-to-top:active {
+  translate: 1px 1px;
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+/* The phone and tablet menu covers the page; keep the button out of it. */
+.website:has(.site-header.is-menu-open) .back-to-top {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top {
+    transform: none;
+  }
+}
