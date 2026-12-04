@@ -6956,6 +6956,12 @@ a.social-icon:active {
   object-fit: cover;
 }
 
+/* A logo, not a photo: show it whole on a padded background */
+.journey-photo-media-logo img {
+  object-fit: contain;
+  padding: 14%;
+}
+
 .journey-item-left .journey-photo {
   rotate: 3deg;
 }
