@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { DepartmentIconLink } from "@/components/department-icon-link";
 import { getContent } from "@/lib/content";
 import {
   ButtonLink,
@@ -86,16 +87,13 @@ export default async function Home() {
               </span>
               <span
                 className="small-department-icons hero-title-icons"
-                aria-hidden="true"
               >
                 {content.departments.map((dept) => (
                   <span className="department-icon-bob" key={dept.slug}>
-                    <Image
-                      src={`/brand/${dept.slug}.svg`}
-                      width={32}
-                      height={32}
-                      alt=""
-                    />
+                    <DepartmentIconLink label={dept.name}>
+                      <Image src={`/brand/${dept.slug}.svg`} width={32} height={32} alt="" />
+
+                    </DepartmentIconLink>
                   </span>
                 ))}
               </span>
@@ -104,16 +102,13 @@ export default async function Home() {
           <p className="university">University of San Agustin</p>
           <span
             className="small-department-icons hero-mobile-icons"
-            aria-hidden="true"
           >
             {content.departments.map((dept) => (
               <span className="department-icon-bob" key={dept.slug}>
-                <Image
-                  src={`/brand/${dept.slug}.svg`}
-                  width={32}
-                  height={32}
-                  alt=""
-                />
+                <DepartmentIconLink label={dept.name}>
+                  <Image src={`/brand/${dept.slug}.svg`} width={32} height={32} alt="" />
+
+                </DepartmentIconLink>
               </span>
             ))}
           </span>

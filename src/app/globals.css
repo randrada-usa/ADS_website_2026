@@ -1189,6 +1189,27 @@ button:disabled {
   transform-origin: center bottom;
 }
 
+.department-icon-link {
+  display: inline-flex;
+  line-height: 0;
+}
+
+.department-icon-link img {
+  transition: translate 0.15s ease, box-shadow 0.15s ease;
+}
+
+@media (hover: hover) {
+  .department-icon-link:hover img {
+    translate: -1px -2px;
+    box-shadow: 3px 4px 0 0.5px var(--ink);
+  }
+}
+
+.department-icon-link:active img {
+  translate: 1px 1px;
+  box-shadow: 1px 1px 0 0.5px var(--ink);
+}
+
 .small-department-icons img {
   width: 32px;
   height: 32px;
