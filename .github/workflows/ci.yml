@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# A newer push to the same branch cancels the run still going.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Lint, types and smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npm run typecheck
+
+      # No Sanity variables here, so the site builds with its demo content,
+      # which is what the smoke test expects.
+      - name: Build
+        run: npm run build
+
+      - name: Smoke test
+        run: |
+          npm run start -- --port 3000 > server.log 2>&1 &
+          npx --yes wait-on@8.0.3 --timeout 60000 http-get://localhost:3000
+          npm run test:smoke
+
+      - name: Server log
+        if: failure()
+        run: cat server.log || true
