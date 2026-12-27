@@ -127,6 +127,9 @@ export function ActivityDetail({
         <h1>{accented(activity.title, accent(step++))}</h1>
         <p className="detail-summary">{activity.summary}</p>
         <div className="prose detail-story">
+          <h2>
+            The story <span className={accent(step++)}>behind it</span>
+          </h2>
           {activity.body?.length ? (
             <PortableText
               value={activity.body}
@@ -148,12 +151,7 @@ export function ActivityDetail({
               }}
             />
           ) : (
-            <>
-              <h2>
-                The story <span className={accent(step++)}>behind it</span>
-              </h2>
-              <p>More details about this activity will be shared soon.</p>
-            </>
+            <p>More details about this activity will be shared soon.</p>
           )}
           {activity.outcome && (
             <>
