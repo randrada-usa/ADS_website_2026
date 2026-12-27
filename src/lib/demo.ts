@@ -118,6 +118,8 @@ const departmentRosters: Partial<
     { name: "Adrian Justin Salinas", position: "Developer", portrait: "/assets/members/technology/salinas.jpg" },
     { name: "Matthew Tabat", position: "Developer", portrait: "/assets/members/technology/tabat.jpg" },
   ],
+  // One-person team: the department head is the whole roster.
+  finance: [],
   legal: [
     { name: "Kristian Glen Dellera", position: "Deputy Legal Counsel", portrait: "/assets/members/legal/dellera.jpg" },
     { name: "Cris Emmanuel Mariñas", position: "Compliance Officer", portrait: "/assets/members/legal/marinas.jpg" },
