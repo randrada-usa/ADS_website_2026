@@ -21,6 +21,10 @@ const MILESTONES: JourneyMilestone[] = [
     category: "The Beginning",
     color: "blue",
     side: "left",
+    photo: {
+      src: "/assets/journey/beginning.jpg",
+      alt: "Early members posing together for a group photo in a function room",
+    },
     content: (
       <>
         Originally established in July 2021 as the{" "}
@@ -34,6 +38,10 @@ const MILESTONES: JourneyMilestone[] = [
     category: "The Foundation",
     color: "teal",
     side: "right",
+    photo: {
+      src: "/assets/journey/foundation.jpg",
+      alt: "Students outdoors holding a Google Developer Student Clubs – University of San Agustin banner",
+    },
     content: (
       <>
         Founded by <strong>Christian Dave Montalban</strong> alongside a core team of student
@@ -48,6 +56,10 @@ const MILESTONES: JourneyMilestone[] = [
     category: "Award-Winning Excellence",
     color: "yellow",
     side: "left",
+    photo: {
+      src: "/assets/journey/excellence.jpg",
+      alt: "Student team on a staircase with medals and the Best Augustinian Passion Project award plaque",
+    },
     content: (
       <>
         Achieved a major milestone by winning the{" "}
@@ -78,6 +90,10 @@ const MILESTONES: JourneyMilestone[] = [
     category: "Community Impact",
     color: "red",
     side: "left",
+    photo: {
+      src: "/assets/journey/impact.jpg",
+      alt: "ADS volunteers and children holding certificates after the Digital Bayan outreach",
+    },
     content: (
       <>
         Expanded its reach and earned the{" "}
