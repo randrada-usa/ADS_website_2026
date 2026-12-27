@@ -128,7 +128,7 @@ const departmentRosters: Partial<
     { name: "Chloe Kaye Isabelle Adelantar", position: "Events Lead", portrait: "/assets/members/operations/adelantar.jpg" },
     { name: "Hazel Marie Garganera", position: "Assistant Logistics", portrait: "/assets/members/operations/garganera.jpg" },
     { name: "Gerard Elian Mones", position: "Community Development Head", portrait: "/assets/members/operations/mones.jpg" },
-    { name: "Valdez", position: "Assistant PR Lead", portrait: "/assets/members/operations/valdez.jpg" },
+    { name: "Casley Valdez", position: "Assistant PR Lead", portrait: "/assets/members/operations/valdez.jpg" },
     { name: "Janicah Lieh Vasquez", position: "Assistant Logistics", portrait: "/assets/members/operations/vasquez.jpg" },
     { name: "Paul Villacastin", position: "Logistics Head", portrait: "/assets/members/operations/villacastin.jpg" },
   ],
