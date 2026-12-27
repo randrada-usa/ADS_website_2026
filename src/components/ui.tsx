@@ -147,12 +147,14 @@ export function ActivityCard({
         </div>
         <h3>{activity.title}</h3>
         <p>{activity.summary}</p>
-        {activity.kind === "event" && (
+        {activity.kind === "event" && (activity.date || activity.location) && (
           <div className="event-meta">
-            <span>
-              <CalendarIcon />
-              {formatDate(activity.date)}
-            </span>
+            {activity.date && (
+              <span>
+                <CalendarIcon />
+                {formatDate(activity.date)}
+              </span>
+            )}
             {activity.location && (
               <span>
                 <LocationIcon />

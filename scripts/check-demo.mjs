@@ -14,6 +14,9 @@ const routes = [
     "technology-for-the-community",
     "big-ideas-built-together",
     "learning-beyond-campus",
+    "unveiling-the-dark-web",
+    "tech-talk",
+    "hackathon",
   ].map((slug) => `/initiatives/${slug}`),
   ...[
     "a-place-to-start-building",
