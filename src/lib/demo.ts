@@ -125,6 +125,7 @@ const departmentRosters: Partial<
     { name: "Cris Emmanuel Mariñas", position: "Compliance Officer", portrait: "/assets/members/legal/marinas.jpg" },
   ],
   operations: [
+    { name: "Chloe Kaye Isabelle Adelantar", position: "Events Lead", portrait: "/assets/members/operations/adelantar.jpg" },
     { name: "Hazel Marie Garganera", position: "Assistant Logistics", portrait: "/assets/members/operations/garganera.jpg" },
     { name: "Gerard Elian Mones", position: "Community Development Head", portrait: "/assets/members/operations/mones.jpg" },
     { name: "Valdez", position: "Assistant PR Lead", portrait: "/assets/members/operations/valdez.jpg" },
