@@ -3645,7 +3645,8 @@ a.footer-contact-row:hover {
 }
 
 .story-art {
-  overflow: hidden;
+  padding: 9px;
+  background: #fff;
   border: 1.5px solid var(--ink);
   box-shadow: 5px 5px 0 var(--ink);
   border-radius: 8px;
@@ -3657,6 +3658,7 @@ a.footer-contact-row:hover {
   display: block;
   width: 100%;
   height: auto;
+  border-radius: 4px;
 }
 
 .values-cards {
