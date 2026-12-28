@@ -3645,32 +3645,25 @@ a.footer-contact-row:hover {
 }
 
 .story-art {
+  padding: 9px;
   border: 1.5px solid var(--ink);
   box-shadow: 5px 5px 0 var(--ink);
   border-radius: 8px;
-  min-height: 340px;
-  background: #edf1e8;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
+  background: #fff;
   position: relative;
   transform: rotate(-2deg);
 }
 
-.story-art>span {
-  font: 400 105px var(--font-display);
-  color: var(--blue);
-}
-
-.story-art>span:last-of-type {
-  color: var(--orange);
+.story-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
 }
 
 .story-art p {
-  position: absolute;
-  bottom: 26px;
+  margin: 10px 0 2px;
+  text-align: center;
   font-family: var(--font-display);
   font-size: 14px;
 }
@@ -4823,14 +4816,6 @@ a.footer-contact-row:hover {
     padding-block: 75px;
   }
 
-  .story-art {
-    min-height: 300px;
-  }
-
-  .story-art>span {
-    font-size: 70px;
-  }
-
   .page-intro:has(> .page-intro-addy) {
     min-height: 0;
   }
@@ -5373,19 +5358,11 @@ a.footer-contact-row:hover {
     padding-block: 60px;
   }
 
-  .story-art {
-    min-height: 280px;
-  }
-
   /* Ady waves from the card's bottom-right corner; keep the caption
      to the left so his hand doesn't cover it. */
   .story-art p {
-    left: 20px;
-    right: auto;
-  }
-
-  .story-art>span {
-    font-size: 100px;
+    padding-left: 11px;
+    text-align: left;
   }
 
   .values-cards {

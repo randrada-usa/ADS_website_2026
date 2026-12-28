@@ -50,9 +50,15 @@ export default async function AboutPage() {
             aria-hidden="true"
           />
         </div>
-        <div className="story-art" aria-hidden="true">
-          <span>&lt;</span>
-          <span>/&gt;</span>
+        <div className="story-art">
+          <Image
+            src="/assets/journey/foundation.jpg"
+            alt="Students outdoors holding a Google Developer Student Clubs – University of San Agustin banner"
+            width={1200}
+            height={800}
+            sizes="(max-width: 600px) 90vw, (max-width: 850px) 94vw, 560px"
+            quality={90}
+          />
           <p>Made of different minds.</p>
         </div>
         <div>
