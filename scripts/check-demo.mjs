@@ -58,5 +58,14 @@ assert.equal(
   "No preview cookie without configuration",
 );
 const robots = await (await fetch(new URL("/robots.txt", origin))).text();
-assert.match(robots, /Disallow: \//, "Demo content must discourage crawling");
+assert.match(
+  robots,
+  /User-Agent: \*\nDisallow: \/\n/i,
+  "Demo content must discourage crawling",
+);
+assert.match(
+  robots,
+  /User-Agent: facebookexternalhit\nAllow: \/\n/i,
+  "Link previews must be able to read the pages",
+);
 console.log("PASS preview guard and demo robots");
