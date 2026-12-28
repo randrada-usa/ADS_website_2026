@@ -1,0 +1,19 @@
+version: 2
+updates:
+  # npm packages: one weekly PR for minor and patch updates, so the
+  # list stays short. Major versions and security fixes come on their own.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  # Keeps the versions in .github/workflows current.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

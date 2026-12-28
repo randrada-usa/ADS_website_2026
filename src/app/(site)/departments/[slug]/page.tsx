@@ -20,6 +20,7 @@ type Props = { params: Promise<{ slug: string }> };
 const groupPhotos: Partial<Record<DepartmentSlug, string>> = {
   communications: "/assets/members/communications/group.jpg",
   technology: "/assets/members/technology/group.jpg",
+  finance: "/assets/members/finance/group.jpg",
   legal: "/assets/members/legal/group.jpg",
   operations: "/assets/members/operations/group.jpg",
 };

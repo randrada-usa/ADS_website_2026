@@ -1,3 +1,4 @@
+import { activityStories } from "./activity-stories";
 import type { Department, SiteContent } from "./types";
 
 export const departments: Department[] = [
@@ -117,14 +118,17 @@ const departmentRosters: Partial<
     { name: "Adrian Justin Salinas", position: "Developer", portrait: "/assets/members/technology/salinas.jpg" },
     { name: "Matthew Tabat", position: "Developer", portrait: "/assets/members/technology/tabat.jpg" },
   ],
+  // One-person team: the department head is the whole roster.
+  finance: [],
   legal: [
     { name: "Kristian Glen Dellera", position: "Deputy Legal Counsel", portrait: "/assets/members/legal/dellera.jpg" },
     { name: "Cris Emmanuel Mariñas", position: "Compliance Officer", portrait: "/assets/members/legal/marinas.jpg" },
   ],
   operations: [
+    { name: "Chloe Kaye Isabelle Adelantar", position: "Events Lead", portrait: "/assets/members/operations/adelantar.jpg" },
     { name: "Hazel Marie Garganera", position: "Assistant Logistics", portrait: "/assets/members/operations/garganera.jpg" },
     { name: "Gerard Elian Mones", position: "Community Development Head", portrait: "/assets/members/operations/mones.jpg" },
-    { name: "Valdez", position: "Assistant PR Lead", portrait: "/assets/members/operations/valdez.jpg" },
+    { name: "Casley Valdez", position: "Assistant PR Lead", portrait: "/assets/members/operations/valdez.jpg" },
     { name: "Janicah Lieh Vasquez", position: "Assistant Logistics", portrait: "/assets/members/operations/vasquez.jpg" },
     { name: "Paul Villacastin", position: "Logistics Head", portrait: "/assets/members/operations/villacastin.jpg" },
   ],
@@ -186,26 +190,27 @@ export const demoContent: SiteContent = {
       title:
         "Digital Bayan: Understanding the Implications of AI on Media and Information Literacy",
       summary:
-        "A dialogue that fosters critical thinking about AI's role in our information ecosystem.",
+        "Exploring how artificial intelligence shapes the way people create, access, and understand information. An initiative that encourages digital awareness, responsible technology use, and critical thinking in an increasingly AI-driven world.",
       category: "Community outreach",
       image: "/images/about.jpg",
       imageAlt:
-        "Temporary stock photograph of a gathering, not an ADS activity",
+        "ADS volunteers and children in a classroom, holding up certificates, small robots, and a laptop after the Digital Bayan outreach",
       role: "Community outreach",
-      demo: true,
+      body: activityStories["technology-for-the-community"],
     },
     {
       _id: "initiative-build",
       kind: "initiative",
       slug: "big-ideas-built-together",
       title: "Top 10: AI Fest Hackathon 2025",
-      summary: "Top 10: AI Fest Hackathon 2025",
+      summary:
+        "Using artificial intelligence and satellite imagery to address urban heat, this student-led project explored how data-driven technology can help cities identify vulnerable areas and plan greener, more sustainable communities.",
       category: "Hackathon",
       image: "/images/hackathon.jpg",
       imageAlt:
-        "Temporary stock photograph of a collaborative workspace, not an ADS activity",
-      role: "Activity organizer",
-      demo: true,
+        "Five students in AI Fest 2025 hoodies on stage, one of them speaking into a microphone",
+      role: "Participating team",
+      body: activityStories["big-ideas-built-together"],
     },
     {
       _id: "initiative-beyond",
@@ -213,13 +218,54 @@ export const demoContent: SiteContent = {
       slug: "learning-beyond-campus",
       title: "Learning beyond campus",
       summary:
-        "Taking our curiosity outside the classroom and connecting with the wider tech community.",
+        "An opportunity to explore new environments, connect with people beyond the university, and gain perspectives through experiences within the wider technology community.",
       category: "External participation",
+      image: "/images/externalparticipation.jpg",
+      imageAlt:
+        "Certificate of Appreciation presented to the Augustinian Developer Society as a student partner of the Tech4All Summit 2025",
+      role: "Participating organization",
+      body: activityStories["learning-beyond-campus"],
+    },
+    {
+      _id: "initiative-dark-web",
+      kind: "initiative",
+      slug: "unveiling-the-dark-web",
+      title: "Unveiling the Hidden Side of the Internet",
+      summary:
+        "Understanding the lesser-known corners of the digital world is an important step toward becoming a more informed and responsible internet user. Through cybersecurity awareness, students gain a better understanding of online threats, the risks associated with the Dark Web, and the ways they can protect themselves in an increasingly connected world.",
+      category: "Workshop",
       image: "/images/workshop.jpg",
       imageAlt:
-        "Temporary stock photograph of a learning session, not an ADS activity",
-      role: "Participating organization",
-      demo: true,
+        "Students and organizers posing together on stage at Unveiling the Dark Web and Its Cyber Mysteries",
+      role: "Activity organizer",
+      body: activityStories["unveiling-the-dark-web"],
+    },
+    {
+      _id: "initiative-tech-talk",
+      kind: "initiative",
+      slug: "tech-talk",
+      title: "A space for ideas and perspectives",
+      summary:
+        "An avenue for sharing knowledge, discussing developments, and exploring the many possibilities of technology. Through conversations and the exchange of ideas, participants gain new perspectives, discover different areas of interest, and learn from experiences beyond their usual academic environment.",
+      category: "Tech talk",
+      image: "/images/pitch.jpg",
+      imageAlt:
+        "Large group of students posing together in a function room at a Google Developer Student Clubs – University of San Agustin session",
+      role: "Activity organizer",
+      body: activityStories["tech-talk"],
+    },
+    {
+      _id: "initiative-hackathon",
+      kind: "initiative",
+      slug: "hackathon",
+      title: "Turning ideas into working solutions",
+      summary:
+        "A collaborative challenge where creativity, technical skills, and problem-solving come together. Hackathons give participants the opportunity to develop ideas, experiment with technology, and build solutions that address real-world problems within a limited period.",
+      category: "Hackathon",
+      image: "/images/hackathon-team.jpg",
+      imageAlt:
+        "ADS team members holding their certificates of participation beside the AI Fest 2025 sign",
+      body: activityStories.hackathon,
     },
     {
       _id: "event-workshop",
@@ -227,14 +273,14 @@ export const demoContent: SiteContent = {
       slug: "a-place-to-start-building",
       title: "A place to start building",
       summary:
-        "A hands-on introduction to turning an idea into something real, together.",
+        "Getting kids into AI early and actually letting them build something.",
       category: "Workshop",
-      date: "2026-10-10T05:00:00Z",
-      location: "Venue to be confirmed",
-      image: "/images/workshop.jpg",
-      imageAlt: "Temporary stock workshop photograph, not an ADS event",
-      related: ["initiative-build"],
-      demo: true,
+      date: "2026-02-28T04:00:00Z",
+      image: "/images/start-building.jpg",
+      imageAlt:
+        "Children gathered around a laptop with an ADS volunteer, one of them reaching for the touchpad",
+      related: ["initiative-community"],
+      body: activityStories["a-place-to-start-building"],
     },
     {
       _id: "event-community",
@@ -242,14 +288,15 @@ export const demoContent: SiteContent = {
       slug: "connecting-curious-minds",
       title: "Connecting curious minds",
       summary:
-        "Conversations, fresh perspectives, and a shared curiosity about what comes next.",
+        "Talking about the weirder, more technical sides of the internet.",
       category: "Tech talk",
-      date: "2026-08-20T05:00:00Z",
-      location: "Venue to be confirmed",
-      image: "/images/community.jpg",
-      imageAlt: "Temporary stock gathering photograph, not an ADS event",
-      related: ["initiative-beyond"],
-      demo: true,
+      date: "2025-03-06T04:00:00Z",
+      location: "7th Floor Function Room, CPMT Building",
+      image: "/images/curious-minds-talk.jpg",
+      imageAlt:
+        "Speaker with a microphone gesturing to the audience at Unveiling the Dark Web and Its Cyber Mysteries",
+      related: ["initiative-dark-web"],
+      body: activityStories["connecting-curious-minds"],
     },
     {
       _id: "event-hackathon",
@@ -257,14 +304,13 @@ export const demoContent: SiteContent = {
       slug: "an-idea-worth-building",
       title: "An idea worth building",
       summary:
-        "A collaborative challenge to explore how technology can help our communities.",
-      category: "Hackathon",
-      date: "2026-08-05T01:00:00Z",
-      location: "Venue to be confirmed",
-      image: "/images/teamwork.jpg",
-      imageAlt: "Temporary stock workspace photograph, not an ADS event",
-      related: ["initiative-build"],
-      demo: true,
+        "We're still planning what comes next, and you can be part of it.",
+      category: "Community activity",
+      image: "/images/build-for-community.jpg",
+      imageAlt:
+        "Students seated in a full function room, several raising their hands during a session",
+      related: ["initiative-hackathon"],
+      body: activityStories["an-idea-worth-building"],
     },
   ],
   faqs: [
