@@ -350,7 +350,13 @@ export function Footer({ settings }: { settings: SiteSettings }) {
             >
               @gly
             </a>
-            <span>@markuly</span>
+            <a
+              href="https://www.facebook.com/HikaruAsamiChua"
+              target="_blank"
+              rel="noreferrer"
+            >
+              @markuly
+            </a>
             <a href="https://mesite-nine.vercel.app/" target="_blank" rel="noreferrer">
               @tin
             </a>
