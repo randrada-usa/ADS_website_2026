@@ -59,7 +59,6 @@ export default async function AboutPage() {
             sizes="(max-width: 600px) 90vw, (max-width: 850px) 94vw, 560px"
             quality={90}
           />
-          <p>Made of different minds.</p>
         </div>
         <div>
           <Image
