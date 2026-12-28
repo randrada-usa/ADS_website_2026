@@ -30,8 +30,6 @@ type PieceKind = "pop" | "rise";
 const INNER_PIECES: [container: string, pieces: string, kind: PieceKind][] = [
   [".about-statement-cards > article", ".statement-tab", "pop"],
   [".about-statement-cards > article", ".statement-copy", "rise"],
-  [".story-art", ":scope > span", "pop"],
-  [".story-art", ":scope > p", "rise"],
 ];
 
 function springPop(

@@ -3645,11 +3645,10 @@ a.footer-contact-row:hover {
 }
 
 .story-art {
-  padding: 9px;
+  overflow: hidden;
   border: 1.5px solid var(--ink);
   box-shadow: 5px 5px 0 var(--ink);
   border-radius: 8px;
-  background: #fff;
   position: relative;
   transform: rotate(-2deg);
 }
@@ -3658,14 +3657,6 @@ a.footer-contact-row:hover {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 4px;
-}
-
-.story-art p {
-  margin: 10px 0 2px;
-  text-align: center;
-  font-family: var(--font-display);
-  font-size: 14px;
 }
 
 .values-cards {
@@ -5356,13 +5347,6 @@ a.footer-contact-row:hover {
     grid-template-columns: 1fr;
     gap: 38px;
     padding-block: 60px;
-  }
-
-  /* Ady waves from the card's bottom-right corner; keep the caption
-     to the left so his hand doesn't cover it. */
-  .story-art p {
-    padding-left: 11px;
-    text-align: left;
   }
 
   .values-cards {
